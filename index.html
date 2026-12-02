@@ -480,7 +480,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <a class="btn btn-secondary" href="#contact" data-pick="event">Book a date</a>
       </div>
       <div class="strip" aria-labelledby="strip-title">
-        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><span class="strip-links"><a class="mono" href="walk.html">Walk in 3D <span aria-hidden="true">&rarr;</span></a><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></span></div>
+        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><span class="strip-links"><a class="mono" href="walk.html">Walk the space <span aria-hidden="true">&rarr;</span></a><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></span></div>
         <ul class="strip-row">
           <li><a class="room" href="spaces.html#office"><img src="assets/spaces/office-glass.jpg" alt="" loading="eager"><span class="r-name">Private offices</span><span class="r-cap mono">for your team</span></a></li>
           <li><a class="room" href="spaces.html#studio"><img src="assets/spaces/studio-desks.jpg" alt="" loading="eager"><span class="r-name">The Studio</span><span class="r-cap mono">up to 50</span></a></li>
@@ -820,7 +820,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       }
       /* the 3D walk-through sends the setup it drew */
       var setup = q.get('setup');
-      if (setup && !$f('f-note').value) $f('f-note').value = 'From the 3D walk-through: ' + setup.slice(0, 240);
+      if (setup && !$f('f-note').value) $f('f-note').value = 'From the walk-through: ' + setup.slice(0, 240);
       var c = $f('contact');
       if (c) setTimeout(function () { c.scrollIntoView(); }, 0);
     }
