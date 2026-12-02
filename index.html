@@ -104,9 +104,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 }
 .btn-spaces .go { transition: transform 200ms var(--ease); }
 .btn-spaces:hover .go { transform: translateX(3px); }
-.btn-walk { gap: 8px; }
-.btn-walk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-@media (max-width: 560px) { .hero .actions .btn { min-width: 0; flex: 1 1 40%; } }
+@media (max-width: 560px) { .hero .actions .btn { min-width: 0; flex: 1 1 40%; } .hero .actions .btn-spaces { flex-basis: 100%; } }
 .strip { margin: 40px auto 0; text-align: left; }
 .strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .strip-head a { color: var(--accent); text-decoration: none; }
@@ -459,7 +457,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#desks">Desks</a>
       <a href="#events">Events</a>
       <a href="#day">A day</a>
-      <a class="nav-walk" href="walk.html">Walk</a>
       <a class="nav-keep nav-spaces" href="spaces.html">Spaces</a>
       <a class="nav-cta" href="#contact">Book</a>
     </nav>
@@ -467,7 +464,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="progress" aria-hidden="true"><span class="bar"></span><span class="knob"></span></div>
 </header>
 
-<div class="dock" aria-label="Quick links"><a class="btn btn-primary btn-spaces" href="spaces.html">See the spaces <span class="go" aria-hidden="true">&rarr;</span></a><a class="btn btn-secondary" href="walk.html">Walk</a><a class="btn btn-secondary" href="#contact">Book</a></div>
+<div class="dock" aria-label="Quick links"><a class="btn btn-primary btn-spaces" href="spaces.html">See the spaces <span class="go" aria-hidden="true">&rarr;</span></a><a class="btn btn-secondary" href="#contact">Book</a></div>
 
 <main id="main">
 
@@ -479,12 +476,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p class="body">Below market rates, with food, storage and a founder network on site. You build the company, and the space is ready when you need it.</p>
       <div class="actions">
         <a class="btn btn-primary btn-spaces" href="spaces.html">See the spaces <span class="go" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-secondary btn-walk" href="walk.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V4.5L10 3l7 1.5V17"/><path d="M8 17v-6h4v6"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>Walk the space</a>
         <a class="btn btn-secondary" href="#contact" data-pick="desk">Book a desk</a>
         <a class="btn btn-secondary" href="#contact" data-pick="event">Book a date</a>
       </div>
       <div class="strip" aria-labelledby="strip-title">
-        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><span class="strip-links"><a class="mono" href="walk.html">Walk the space <span aria-hidden="true">&rarr;</span></a><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></span></div>
+        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><span class="strip-links"><a class="mono" href="spaces.html">Step inside <span aria-hidden="true">&rarr;</span></a><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></span></div>
         <ul class="strip-row">
           <li><a class="room" href="spaces.html#office"><img src="assets/spaces/office-glass.jpg" alt="" loading="eager"><span class="r-name">Private offices</span><span class="r-cap mono">for your team</span></a></li>
           <li><a class="room" href="spaces.html#studio"><img src="assets/spaces/studio-desks.jpg" alt="" loading="eager"><span class="r-name">The Studio</span><span class="r-cap mono">up to 50</span></a></li>
