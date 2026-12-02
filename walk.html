@@ -440,6 +440,7 @@ for (const k in ROOMS) {
 }
 
 /* ---------- the photo view ---------- */
+const hint = $('#hint');
 const view = $('#view'), layersEl = $('#layers'), spotsEl = $('#spots'), bg = $('#bg');
 let VW = 1, VH = 1;
 function measure() { VW = view.clientWidth || 1; VH = view.clientHeight || 1; }
@@ -472,6 +473,7 @@ function place(L) {
 
 function renderSpots() {
   spotsEl.textContent = '';
+  hint.textContent = (cur.ph.spots || []).length ? 'Tap a dot to step through · drag to look around' : 'Drag to look around · arrows for the next photo';
   for (const sp of cur.ph.spots || []) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'spot' + (sp.side === 'left' ? ' left' : '');
     b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="lab"></span>';
@@ -561,7 +563,7 @@ view.addEventListener('wheel', (e) => {
   cur.t.z = nz; const m = limits(cur, nz);
   cur.t.cx = px - (mx - VW / 2) / m.iw; cur.t.cy = py - (my - VH / 2) / m.ih; clampT(cur, cur.t); idleAt = performance.now();
 }, { passive: false });
-let hinted = false; const hint = $('#hint');
+let hinted = false;
 function hideHint() { if (!hinted) { hinted = true; hint.classList.add('hide'); } }
 setTimeout(hideHint, 7000);
 
