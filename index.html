@@ -104,7 +104,9 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 }
 .btn-spaces .go { transition: transform 200ms var(--ease); }
 .btn-spaces:hover .go { transform: translateX(3px); }
-@media (max-width: 560px) { .hero .actions .btn { min-width: 0; flex: 1 1 40%; } .hero .actions .btn-spaces { flex-basis: 100%; } }
+.btn-walk { gap: 8px; }
+.btn-walk svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@media (max-width: 560px) { .hero .actions .btn { min-width: 0; flex: 1 1 40%; } }
 .strip { margin: 40px auto 0; text-align: left; }
 .strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .strip-head a { color: var(--accent); text-decoration: none; }
@@ -457,6 +459,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <a href="#desks">Desks</a>
       <a href="#events">Events</a>
       <a href="#day">A day</a>
+      <a class="nav-walk" href="walk.html">Walk</a>
       <a class="nav-keep nav-spaces" href="spaces.html">Spaces</a>
       <a class="nav-cta" href="#contact">Book</a>
     </nav>
@@ -476,6 +479,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <p class="body">Below market rates, with food, storage and a founder network on site. You build the company, and the space is ready when you need it.</p>
       <div class="actions">
         <a class="btn btn-primary btn-spaces" href="spaces.html">See the spaces <span class="go" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-secondary btn-walk" href="walk.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V4.5L10 3l7 1.5V17"/><path d="M8 17v-6h4v6"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>Walk the space</a>
         <a class="btn btn-secondary" href="#contact" data-pick="desk">Book a desk</a>
         <a class="btn btn-secondary" href="#contact" data-pick="event">Book a date</a>
       </div>
