@@ -708,6 +708,26 @@ function frontScreen(B, room, n, title, sub, stageH = 0) {
   return sw;
 }
 
+/* a big room with spare floor at the back gets a coffee table and a few high tables there, so it reads as used */
+function backArea(B, room, x0, kind = 'coffee') {
+  const W = room.w, D = room.d, free = W / 2 - x0;
+  if (free < 5.5 || D < 8) return '';
+  const L = clamp(D * 0.4, 2.4, 7);
+  B.begin(W / 2 - 0.75, 0, faceRy(-1, 0), 0.5).box(kind === 'bar' ? 'woodDark' : 'white', 0, 0.47, 0, L, 0.94, 0.7).box('wood', 0, 0.955, 0, L + 0.04, 0.04, 0.74);
+  for (let i = 0; i < Math.floor(L / 0.9); i++) {
+    const lx = -L / 2 + 0.45 + i * 0.9;
+    if (kind === 'bar' || i % 3) B.put('cyl', 'glassware', lx, 1.05, 0.05, 0.08, 0.14, 0.08).put('cyl', 'glassware', lx + 0.2, 1.05, -0.08, 0.08, 0.14, 0.08);
+    else B.put('cyl', 'steel', lx, 1.17, 0, 0.22, 0.38, 0.22);
+  }
+  B.obstacles.push({ x: W / 2 - 0.75, z: 0, hw: 0.9, hd: L / 2 + 0.3 });
+  const xs = [W / 2 - 2.6, W / 2 - 2.6 - Math.min(3, free - 3.4)];
+  for (const x of xs) for (const z of [-L / 2 - 0.4, L / 2 + 0.4]) {
+    if (B.blocked(x, z, 0.6) || x < x0 + 1.4) continue;
+    B.begin(x, z, 0, 0.6).put('cyl', 'white', 0, 1.04, 0, 0.66, 0.03, 0.66).put('cyl', 'ink', 0, 0.52, 0, 0.06, 1.04, 0.06).put('cyl', 'ink', 0, 0.01, 0, 0.42, 0.02, 0.42);
+  }
+  return kind === 'bar' ? ', and a side bar' : ', and coffee at the back';
+}
+
 function layTalk(B, room, n, people) {
   const W = room.w, D = room.d;
   const tiny = W < 8;
@@ -727,8 +747,8 @@ function layTalk(B, room, n, people) {
   let pitch = 0.95; if (rows * pitch > xb - xa) pitch = Math.max(0.78, (xb - xa) / rows);
   if (rows * pitch > xb - xa) { per = maxPer; rows = Math.ceil(n / per); pitch = Math.max(0.78, Math.min(0.95, (xb - xa) / rows)); }
   const Rb = Math.max(7, (zb - za) * 1.1), xf = xa - Rb;
-  let placed = 0, idx = 0;
-  for (let r = 0; r < rows && placed < n; r++) {
+  let placed = 0, idx = 0, backX = xa;
+  for (let r = 0; r < rows + 8 && placed < n; r++) { // extra rows make up for seats lost to columns
     const rr = Rb + r * pitch;
     const inRow = Math.min(per, n - placed);
     const half = aisle ? Math.ceil(inRow / 2) : inRow;
@@ -738,15 +758,16 @@ function layTalk(B, room, n, people) {
       if (side === 0) lat = (k - (cnt - 1) / 2) * seatW;
       else lat = side * (aisle / 2 + seatW / 2 + k * seatW);
       const th = lat / rr, x = xf + rr * Math.cos(th), z = rr * Math.sin(th);
-      if (z < za - 0.2 || z > zb + 0.2 || B.blocked(x, z, 0.3)) continue;
-      const d = Math.hypot(x - xa, z) ;
+      if (z < za - 0.2 || z > zb + 0.2 || x > xb || B.blocked(x, z, 0.3)) continue;
+      const d = Math.hypot(x - xa, z);
       B.begin(x, z, faceRy(xf - x, -z), d); chair(B); if (people) seated(B, idx);
-      idx++; placed++;
+      idx++; placed++; backX = Math.max(backX, x);
     }
   }
+  const extra = tiny ? '' : backArea(B, room, backX + 0.6);
   return {
-    summary: tiny ? fmt(n) + ' chairs facing a screen' : fmt(placed) + ' seats in curved rows, a stage and a big screen',
-    entry: { pos: [Math.min(W / 2 - 0.6, xb + 0.5), 0], look: [-W / 2, 1.9, 0] }
+    summary: tiny ? fmt(placed) + ' chairs facing a screen' : fmt(placed) + ' seats in curved rows, a stage and a big screen' + extra,
+    entry: { pos: [Math.min(W / 2 - 0.6, backX + 2.4), 0], look: [-W / 2, 1.9, 0] }
   };
 }
 
@@ -775,7 +796,8 @@ function layWorkshop(B, room, n, people) {
       for (const s of [-0.37, 0.37]) { if (seat >= n) break; laptop(B, s, -0.02); B.begin(x + 0.55, z - s, faceRy(-1, 0), B.kit.d); chair(B); if (people) seated(B, seat); seat++; B.begin(x, z, faceRy(-1, 0), B.kit.d); }
     }
   }
-  return { summary: fmt(Math.ceil(n / 2)) + ' tables for two, facing a screen and a whiteboard', entry: { pos: [W / 2 - 0.7, aisle ? 0 : D / 2 - 0.8], look: [-W / 2, 1.6, 0] } };
+  const backX = xa + (rows - 1) * p + 0.9, extra = backArea(B, room, backX + 0.6);
+  return { summary: fmt(Math.ceil(n / 2)) + ' tables for two, facing a screen and a whiteboard' + extra, entry: { pos: [Math.min(W / 2 - 0.7, backX + 2.2), aisle ? 0 : D / 2 - 0.8], look: [-W / 2, 1.6, 0] } };
 }
 
 function layHack(B, room, n, people) {
@@ -864,8 +886,9 @@ function layDinner(B, room, n, people) {
   lines.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
   B.extras.push(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ color: 0x2a2a28 })));
   plant(B.begin(-W / 2 + 0.7, -D / 2 + 0.7, 0, 0.3), 0, 0, 1.3); plant(B.begin(-W / 2 + 0.7, D / 2 - 0.7, 0, 0.3), 0, 0, 1.3);
+  const extra = backArea(B, room, L / 2 + 0.8, 'bar');
   return {
-    summary: rows === 1 ? 'One long table for ' + fmt(n) + ', candles and pendant lights' : fmt(rows) + ' long tables for ' + fmt(n) + ', candles and pendant lights',
+    summary: (rows === 1 ? 'One long table for ' + fmt(n) : fmt(rows) + ' long tables for ' + fmt(n)) + ', candles and pendant lights' + extra,
     entry: { pos: [W / 2 - 0.8, D / 2 - 0.8], look: [0, 1.0, 0] }
   };
 }
@@ -1181,12 +1204,19 @@ controls.addEventListener('start', () => { controls.autoRotate = false; hideHint
 let tween = null, viewShift = 0, viewShiftTarget = 0;
 const walk = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, glide: null, keys: {} };
 const EYE = 1.6;
-function panelShift() { return (!small() && S.mode === 'overview') ? Math.min(420, view.clientWidth * 0.32) : 0; }
+const panel = $('#panel');
+function panelRight() { // how much of the stage the floating panel covers, from the left edge
+  if (small()) return 0;
+  const r = panel.getBoundingClientRect(), v = view.getBoundingClientRect();
+  if (r.width) return r.right - v.left + 16;
+  const iw = window.innerWidth; return Math.max(24, (iw - 1080) / 2 + 24) + (iw <= 900 ? 330 : 372) + 16;
+}
+function panelShift() { return S.mode === 'overview' ? panelRight() / 2 : 0; }
 function overviewPose(room, az, pol) {
-  const vfov = THREE.MathUtils.degToRad(38), aspect = Math.max(0.4, (view.clientWidth - panelShift() * 2 * 0.55) / view.clientHeight);
+  const vfov = THREE.MathUtils.degToRad(38), aspect = Math.max(0.4, (view.clientWidth - panelShift() * 2 - 48) / view.clientHeight);
   const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect), f = Math.min(vfov, hfov);
   const rad = 0.5 * Math.hypot(room.w, room.d) + 0.6;
-  const dist = rad / Math.sin(f / 2) * 0.86 + 1;
+  const dist = rad / Math.sin(f / 2) + 1;
   const target = new THREE.Vector3(0, 0.4, 0);
   const pos = new THREE.Vector3(Math.sin(pol) * Math.sin(az), Math.cos(pol), Math.sin(pol) * Math.cos(az)).multiplyScalar(dist).add(target);
   return { pos, target, fov: 38, dist };
