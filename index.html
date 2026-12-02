@@ -109,6 +109,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .strip-head a { color: var(--accent); text-decoration: none; }
 .strip-head a:hover { text-decoration: underline; }
+.strip-links { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
 .strip-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .room { display: grid; gap: 2px; padding: 6px 6px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color 200ms var(--ease), transform 200ms var(--ease); }
 .room img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 8px; background: var(--ground); }
@@ -479,7 +480,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <a class="btn btn-secondary" href="#contact" data-pick="event">Book a date</a>
       </div>
       <div class="strip" aria-labelledby="strip-title">
-        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="strip-head"><span class="mono" id="strip-title">Our spaces</span><span class="strip-links"><a class="mono" href="walk.html">Walk in 3D <span aria-hidden="true">&rarr;</span></a><a class="mono" href="spaces.html#prices">Lowest rates in SF <span aria-hidden="true">&rarr;</span></a></span></div>
         <ul class="strip-row">
           <li><a class="room" href="spaces.html#office"><img src="assets/spaces/office-glass.jpg" alt="" loading="eager"><span class="r-name">Private offices</span><span class="r-cap mono">for your team</span></a></li>
           <li><a class="room" href="spaces.html#studio"><img src="assets/spaces/studio-desks.jpg" alt="" loading="eager"><span class="r-name">The Studio</span><span class="r-cap mono">up to 50</span></a></li>
@@ -809,10 +810,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         var room = q.get('room'), g = parseInt(q.get('guests'), 10);
         if (ROOMS[room]) { $f('f-room').value = room; roomTouched = true; }
         if (g > 0) $f('f-guests').value = g;
+        var type = q.get('type'), sel = $f('f-type');
+        if (type && sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.text === type) sel.value = o.value; });
       } else {
         pick('desk');
         if (SPACES[book]) $f('f-space').value = book;
+        var team = parseInt(q.get('team'), 10);
+        if (team > 0) $f('f-team').value = team;
       }
+      /* the 3D walk-through sends the setup it drew */
+      var setup = q.get('setup');
+      if (setup && !$f('f-note').value) $f('f-note').value = 'From the 3D walk-through: ' + setup.slice(0, 240);
       var c = $f('contact');
       if (c) setTimeout(function () { c.scrollIntoView(); }, 0);
     }

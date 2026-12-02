@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk the space · Founder Space</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tell us what you need and walk through your room in 3D: offices, desks, talks, workshops, hackathons, dinners and socials at Founder Space in San Francisco.">
+<meta property="og:title" content="Walk the space · Founder Space">
+<meta property="og:description" content="Set up your room and step inside, no tour needed.">
+<meta name="theme-color" content="#F6F6F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Cpath d='M7 16h18' stroke='%23F6F6F3' stroke-width='2'/%3E%3Ccircle cx='8' cy='16' r='3' fill='%23141414' stroke='%23F6F6F3' stroke-width='2'/%3E%3Ccircle cx='24' cy='16' r='3.5' fill='%2332B36F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Founder Space, walk the space (built on the spaces page styles).
+   Same look as the home page. The one idea here: the building as a line that runs up and down,
+   an elevator shaft with a stop at each floor. Photos open like elevator doors.
+   No prices on the page; people ask for a quote. Sizes are rounded and the building is not named, on purpose. */
+:root {
+  color-scheme: light;
+  --ground: #F6F6F3;
+  --card: #FFFFFF;
+  --border: #E3E3DE;
+  --ink: #141414;
+  --ink-2: #55554F;
+  --ink-3: #8A8A84;
+  --rail: #CFCFC8;
+  --accent: #1F8A55;
+  --accent-dot: #32B36F;
+  --f-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--f-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.03em; }
+.mono { font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: var(--ground); padding: 10px 14px; border-radius: 8px; z-index: 30; }
+.skip:focus { top: 12px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+
+/* header (same as home) */
+header { border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; background: rgba(246, 246, 243, 0.9); backdrop-filter: saturate(1.2) blur(8px); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; color: var(--ink-2); }
+.nav a { text-decoration: none; transition: color 160ms var(--ease); }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current] { position: relative; }
+.nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--accent-dot); }
+.nav .nav-cta { color: var(--ink); background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 7px 14px; }
+.nav a.nav-spaces, .nav a.nav-spaces:hover { display: inline-flex; align-items: center; gap: 8px; color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: 10px; padding: 7px 14px; font-weight: 500; }
+.nav a.nav-spaces:hover { background: #2E2E2C; }
+.nav a.nav-spaces::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-dot); box-shadow: 0 0 0 3px rgba(50, 179, 111, 0.28); }
+.nav a.nav-spaces[aria-current]::after { display: none; }
+@media (max-width: 760px) { .nav { gap: 18px; } .nav a:not(.nav-cta):not(.nav-keep) { display: none; } }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.progress .bar { position: absolute; inset: 0; background: var(--accent-dot); transform: scaleX(0); transform-origin: left; }
+
+/* buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 10px;
+  font: 500 17px/1 var(--f-sans); text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease); }
+.btn:active { transform: scale(0.99); }
+.btn-primary { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.btn-primary:hover { background: #2E2E2C; }
+.btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent); transform: translateX(-160%) skewX(-12deg); }
+.btn-primary:hover::after { transform: translateX(320%) skewX(-12deg); transition: transform 800ms var(--ease); }
+.btn-secondary { background: var(--card); color: var(--ink); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--ink-3); }
+
+/* walk: the needs panel floats over a full-width 3D stage. */
+footer { border-top: 1px solid var(--border); padding-block: 24px 36px; font-size: 14px; color: var(--ink-2); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+.stage { position: relative; height: calc(100svh - 65px); min-height: 600px; max-height: 1000px; overflow: hidden;
+  background: radial-gradient(120% 90% at 60% 40%, #FBFBF9 0%, #EDECE7 70%, #E6E5DF 100%); transition: background 900ms var(--ease); }
+.stage.evening { background: radial-gradient(120% 90% at 60% 40%, #2A2D33 0%, #17191D 70%, #111215 100%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+.stage.walking canvas { cursor: crosshair; }
+
+.loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity 600ms var(--ease); }
+.loading .mono { display: inline-flex; align-items: center; gap: 10px; }
+.loading .mono::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-dot); animation: blink 1s var(--ease) infinite alternate; }
+.loading.gone { opacity: 0; }
+.loading.fail { pointer-events: auto; }
+.loading.fail .mono::before { animation: none; }
+@keyframes blink { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* the panel */
+.panel { position: absolute; z-index: 4; top: 24px; left: max(24px, calc((100vw - 1080px) / 2 + 24px)); width: 372px; max-height: calc(100% - 48px); overflow: auto;
+  padding: 24px; display: grid; gap: 22px; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(1.3) blur(14px); -webkit-backdrop-filter: saturate(1.3) blur(14px);
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.02), 0 24px 60px -28px rgba(20, 20, 20, 0.28); scrollbar-width: thin; }
+.panel h1 { font-size: 34px; line-height: 1.04; letter-spacing: -0.04em; }
+.panel .lede { color: var(--ink-2); font-size: 16px; line-height: 1.45; margin-top: 10px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 14px; margin-bottom: 12px; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-dot); box-shadow: 0 0 0 4px rgba(50, 179, 111, 0.16); }
+.q { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.q > legend, .q > .ql { font-size: 14px; font-weight: 500; padding: 0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.q > legend .mono, .q > .ql .mono { font-size: 12px; color: var(--ink-3); font-weight: 400; }
+
+.uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.use { position: relative; }
+.use input { position: absolute; opacity: 0; pointer-events: none; }
+.use label { display: grid; justify-items: center; gap: 6px; padding: 10px 4px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+  font-size: 12.5px; font-weight: 500; letter-spacing: -0.01em; cursor: pointer; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease); }
+.use label svg { width: 28px; height: 20px; overflow: visible; }
+.use label svg * { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.use label svg .f { fill: currentColor; stroke: none; }
+.use label:hover { border-color: var(--ink-3); }
+.use input:checked + label { background: var(--ink); color: #fff; border-color: var(--ink); }
+.use input:checked + label svg .f { fill: var(--accent-dot); }
+.use input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.count-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.num { display: flex; align-items: baseline; gap: 8px; }
+.num input { width: 3.6ch; font: 500 44px/1 var(--f-mono); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: var(--ink);
+  border: 0; border-bottom: 1px dashed var(--rail); background: transparent; padding: 0 0 2px; -moz-appearance: textfield; appearance: textfield; }
+.num input::-webkit-outer-spin-button, .num input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num input:focus { outline: none; border-bottom-color: var(--ink); }
+.num small { font-size: 13px; color: var(--ink-2); }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-dot) var(--p, 50%), var(--rail) var(--p, 50%)); }
+input[type="range"]::-moz-range-track { height: 2px; border-radius: 2px; background: var(--rail); }
+input[type="range"]::-moz-range-progress { height: 2px; background: var(--accent-dot); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 2px 8px -2px rgba(20,20,20,.3); }
+input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--ink); }
+
+.twin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--ground); }
+.seg button { font: 500 13px/1 var(--f-sans); border: 0; border-radius: 7px; padding: 9px 6px; background: transparent; color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(20,20,20,.08), 0 0 0 1px var(--border); }
+
+/* what you get: the real room beside the drawing */
+.result { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); text-decoration: none; transition: border-color 160ms var(--ease); }
+.result:hover { border-color: var(--ink-3); }
+.result img { width: 76px; height: 64px; object-fit: cover; border-radius: 8px; background: var(--ground); }
+.result .r-name { font-weight: 500; font-size: 16px; letter-spacing: -0.02em; line-height: 1.2; display: block; }
+.result .r-meta { display: block; margin-top: 3px; font-size: 12px; }
+.result .r-link { display: block; margin-top: 5px; font-size: 12px; color: var(--accent); }
+.setup { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: -10px; min-height: 2.9em; }
+.panel .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.panel .btn { min-height: 48px; padding: 0 14px; font-size: 15px; }
+.fine { font-size: 12px; line-height: 1.5; color: var(--ink-3); margin-top: -8px; }
+.fine a { color: var(--ink-2); }
+
+/* stage chrome */
+.hint { position: absolute; z-index: 3; left: 50%; bottom: 24px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 9px 14px; border-radius: 999px; background: rgba(20, 20, 20, 0.78); color: #fff; font: 400 12.5px/1 var(--f-mono); pointer-events: none;
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-dot); }
+.hint.hide { opacity: 0; transform: translateX(-50%) translateY(6px); }
+.tag { position: absolute; z-index: 3; right: max(24px, calc((100vw - 1080px) / 2 + 24px)); top: 24px; display: grid; justify-items: end; gap: 6px; pointer-events: none; }
+.tag .t-name { font: 500 13px/1 var(--f-mono); color: #fff; background: var(--ink); border-radius: 6px; padding: 7px 10px; display: inline-flex; gap: 8px; align-items: center; }
+.tag .t-name::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-dot); }
+.tag .t-size { font: 400 12px/1 var(--f-mono); color: var(--ink-2); background: rgba(255,255,255,.75); border-radius: 6px; padding: 6px 9px; }
+.evening .tag .t-size { color: #D8D8D2; background: rgba(20,20,20,.5); }
+.exit { position: absolute; z-index: 4; right: max(24px, calc((100vw - 1080px) / 2 + 24px)); bottom: 24px; min-height: 44px; font-size: 14px; padding: 0 16px; display: none; }
+.walking .exit { display: inline-flex; }
+.pad { position: absolute; z-index: 4; left: 50%; bottom: 72px; transform: translateX(-50%); display: none; gap: 8px; }
+.walking .pad { display: none; }
+
+/* walking: the panel steps aside so the room has the screen */
+.panel { transition: transform 700ms var(--ease), opacity 500ms var(--ease); }
+.walking .panel { transform: translateX(calc(-100% - 48px)); opacity: 0; pointer-events: none; }
+.walking .tag { opacity: 1; }
+
+@media (max-width: 900px) and (min-width: 761px) { .panel { width: 330px; padding: 20px; } }
+@media (max-width: 760px) {
+  .stage { height: auto; min-height: 0; max-height: none; overflow: visible; background: var(--ground); }
+  .stage.evening { background: var(--ground); }
+  .view { position: relative; height: 62svh; min-height: 380px; overflow: hidden; background: radial-gradient(120% 90% at 60% 40%, #FBFBF9 0%, #EDECE7 70%, #E6E5DF 100%); transition: background 900ms var(--ease); }
+  .evening .view { background: radial-gradient(120% 90% at 60% 40%, #2A2D33 0%, #17191D 70%, #111215 100%); }
+  .walking .view { height: calc(100svh - 65px); }
+  .panel { position: relative; top: auto; left: auto; width: auto; max-height: none; margin: -28px 16px 0; z-index: 4; padding: 20px; }
+  .walking .panel { transform: none; opacity: 1; pointer-events: auto; }
+  .panel h1 { font-size: 30px; }
+  .tag { top: 14px; right: 14px; }
+  .hint { bottom: 44px; font-size: 12px; }
+  .exit { right: 14px; bottom: 14px; }
+  .walking .hint { bottom: 70px; }
+}
+@media (min-width: 761px) { .view { position: absolute; inset: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel, .hint { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+</head>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Founder Space home">
+      <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M3 7h20" stroke="#141414" stroke-width="1.5"/><circle cx="4" cy="7" r="3" fill="#141414"/><circle cx="22" cy="7" r="3.5" fill="#32B36F"/></svg>
+      Founder Space
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#desks">Desks</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#day">A day</a>
+      <a class="nav-keep nav-spaces" href="spaces.html" aria-current="page">Spaces</a>
+      <a class="nav-cta" href="index.html#contact">Book</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+</header>
+
+<main id="main">
+  <section class="stage" id="stage" aria-label="Walk the space in 3D">
+    <div class="view" id="view">
+      <canvas id="room" tabindex="0" aria-label="A 3D drawing of the room. Drag to turn it."></canvas>
+      <div class="loading" id="loading"><span class="mono">Building your room</span></div>
+      <div class="tag" aria-hidden="true"><span class="t-name" id="t-name">The Studio</span><span class="t-size" id="t-size">17 × 12 m</span></div>
+      <div class="hint" id="hint">Drag to turn · scroll to zoom</div>
+      <button class="btn btn-secondary exit" id="exit" type="button">Back to overview</button>
+    </div>
+
+    <div class="card panel" id="panel">
+      <div>
+        <div class="eyebrow">Walk the space</div>
+        <h1>Step inside before you visit</h1>
+        <p class="lede">Tell us what you need. We'll set up the room, and you can walk around it.</p>
+      </div>
+
+      <fieldset class="q">
+        <legend>What's it for?</legend>
+        <div class="uses" id="uses">
+          <div class="use"><input type="radio" name="use" id="u-office" value="office"><label for="u-office"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M3 18V3h22v15"/><path d="M9 18v-6h10v6"/><circle class="f" cx="14" cy="8" r="1.6"/></svg>Office</label></div>
+          <div class="use"><input type="radio" name="use" id="u-desks" value="desks"><label for="u-desks"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 8h24M2 14h24"/><circle cx="6" cy="4" r="1.4"/><circle class="f" cx="14" cy="4" r="1.4"/><circle cx="22" cy="4" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="14" cy="18" r="1.4"/><circle cx="22" cy="18" r="1.4"/></svg>Desks</label></div>
+          <div class="use"><input type="radio" name="use" id="u-talk" value="talk"><label for="u-talk"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M5 2h18v8H5z"/><path d="M4 15q10 -3 20 0M4 19q10 -3 20 0"/><circle class="f" cx="14" cy="6" r="1.6"/></svg>Talk</label></div>
+          <div class="use"><input type="radio" name="use" id="u-workshop" value="workshop"><label for="u-workshop"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M4 2h20"/><path d="M3 9h9M16 9h9M3 15h9M16 15h9"/><circle class="f" cx="14" cy="4" r="1.4"/></svg>Workshop</label></div>
+          <div class="use"><input type="radio" name="use" id="u-hack" value="hack"><label for="u-hack"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="3" y="3" width="9" height="6" rx="1"/><rect x="16" y="3" width="9" height="6" rx="1"/><rect x="3" y="12" width="9" height="6" rx="1"/><rect x="16" y="12" width="9" height="6" rx="1"/><circle class="f" cx="14" cy="10.5" r="1.6"/></svg>Hackathon</label></div>
+          <div class="use"><input type="radio" name="use" id="u-dinner" value="dinner"><label for="u-dinner"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="3" y="8" width="22" height="4" rx="2"/><circle cx="7" cy="4" r="1.6"/><circle cx="14" cy="4" r="1.6"/><circle cx="21" cy="4" r="1.6"/><circle cx="7" cy="16" r="1.6"/><circle cx="14" cy="16" r="1.6"/><circle cx="21" cy="16" r="1.6"/><circle class="f" cx="14" cy="10" r="0.9"/></svg>Dinner</label></div>
+          <div class="use"><input type="radio" name="use" id="u-social" value="social"><label for="u-social"><svg viewBox="0 0 28 20" aria-hidden="true"><circle cx="8" cy="10" r="3.2"/><circle cx="20" cy="10" r="3.2"/><path d="M2 2q6 4 12 0t12 0"/><circle class="f" cx="14" cy="17" r="1.4"/></svg>Social</label></div>
+          <div class="use"><input type="radio" name="use" id="u-meet" value="meet"><label for="u-meet"><svg viewBox="0 0 28 20" aria-hidden="true"><rect x="7" y="7" width="14" height="6" rx="3"/><circle cx="10" cy="3.5" r="1.4"/><circle cx="18" cy="3.5" r="1.4"/><circle cx="10" cy="16.5" r="1.4"/><circle class="f" cx="18" cy="16.5" r="1.4"/></svg>Meeting</label></div>
+        </div>
+      </fieldset>
+
+      <div class="q">
+        <div class="ql"><label for="n-num">How many people?</label><span class="mono" id="n-range">1 to 20</span></div>
+        <div class="count-row">
+          <div class="num"><input id="n-num" type="number" inputmode="numeric" min="1" max="1000" value="40" aria-describedby="n-range"><small id="n-unit">people</small></div>
+          <input id="n-slider" type="range" min="0" max="1000" step="1" value="500" aria-label="How many people">
+        </div>
+      </div>
+
+      <div class="twin">
+        <div class="q"><span class="ql">Light</span>
+          <div class="seg" role="group" aria-label="Light"><button type="button" data-light="day" aria-pressed="true">Day</button><button type="button" data-light="evening" aria-pressed="false">Evening</button></div>
+        </div>
+        <div class="q"><span class="ql">People</span>
+          <div class="seg" role="group" aria-label="Show people"><button type="button" data-people="1" aria-pressed="true">Show</button><button type="button" data-people="0" aria-pressed="false">Hide</button></div>
+        </div>
+      </div>
+
+      <a class="result" id="result" href="spaces.html">
+        <img id="r-img" src="assets/spaces/studio-desks.jpg" alt="">
+        <span><span class="r-name" id="r-name">The Studio</span><span class="r-meta mono" id="r-meta">up to 50 · about 2,300 sq ft</span><span class="r-link mono">See the real room <span aria-hidden="true">&rarr;</span></span></span>
+      </a>
+      <p class="setup mono" id="setup" aria-live="polite"></p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="enter" type="button">Step inside</button>
+        <a class="btn btn-secondary" id="quote" href="index.html#contact">Get my quote</a>
+      </div>
+      <p class="fine">A drawing made from your answers, not a scan. Furniture and sizes are a guide. <a href="spaces.html">See the photos</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Founder Space.</span>
+    <span>San Francisco</span>
+  </div>
+</footer>
+
+<script>
+  /* if the 3D can't load (old browser, blocked network), say so instead of spinning forever */
+  setTimeout(function () {
+    if (window.__walkReady) return;
+    var l = document.getElementById('loading'); if (!l) return;
+    l.classList.add('fail');
+    l.innerHTML = '<span class="mono">The 3D view didn\u2019t load. <a href="spaces.html">See the photos</a>.</span>';
+  }, 20000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- small helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const fmt = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const faceRy = (fx, fz) => Math.atan2(-fx, -fz); // kits face -z; this turns them to face (fx, fz)
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+const small = () => window.innerWidth <= 760;
+
+/* ---------- what people can ask for ---------- */
+const USES = {
+  office:   { min: 1, max: 20,   def: 4,   unit: 'people' },
+  desks:    { min: 1, max: 60,   def: 8,   unit: 'desks' },
+  talk:     { min: 5, max: 1000, def: 80,  unit: 'guests', type: 'Tech talk' },
+  workshop: { min: 4, max: 1000, def: 30,  unit: 'guests', type: 'Workshop' },
+  hack:     { min: 8, max: 1000, def: 120, unit: 'hackers', type: 'Hackathon' },
+  dinner:   { min: 2, max: 1000, def: 24,  unit: 'guests', type: 'Private dinner' },
+  social:   { min: 5, max: 1000, def: 150, unit: 'guests', type: 'Social' },
+  meet:     { min: 2, max: 24,   def: 8,   unit: 'people', type: 'Something else' }
+};
+const isLog = (u) => USES[u].max > 60;
+function toSlider(u, n) { const U = USES[u]; return isLog(u) ? 1000 * Math.log(n / U.min) / Math.log(U.max / U.min) : 1000 * (n - U.min) / (U.max - U.min); }
+function fromSlider(u, v) { const U = USES[u]; return Math.round(isLog(u) ? U.min * Math.pow(U.max / U.min, v / 1000) : U.min + (U.max - U.min) * v / 1000); }
+
+/* ---------- rooms. Sizes match the Spaces page (rounded). The layout is drawn, not scanned. ---------- */
+const SQM = 0.0929;
+function eventRoom(n) {
+  if (n <= 6) return { key: 'small', name: 'The Small Room', w: 6.1, d: 4.6, h: 3.1, floor: 'wood', style: 'small', sqft: 300, meta: 'up to 6', photo: 'small-table.jpg', href: 'spaces.html#small', room: 'small' };
+  if (n <= 50) return { key: 'studio', name: 'The Studio', w: 17.4, d: 12.3, h: 3.9, floor: 'epoxy', style: 'loft', sqft: 2300, meta: 'up to 50', photo: 'studio-desks.jpg', href: 'spaces.html#studio', room: 'studio' };
+  if (n <= 350) return { key: 'gallery', name: 'The Gallery', w: 27.4, d: 17.6, h: 4.2, floor: 'gloss', style: 'loft', sqft: 5200, meta: 'up to 350', photo: 'gallery-main.jpg', href: 'spaces.html#gallery', room: 'gallery' };
+  return { key: 'hall', name: 'The Hall', w: 51, d: 32.8, h: 4.8, floor: 'concrete', style: 'hall', sqft: 18000, meta: 'up to 1,000', photo: 'hall-empty.jpg', href: 'spaces.html#hall', room: 'hall' };
+}
+function pickRoom(use, n) {
+  if (use === 'office') {
+    const sqft = n <= 2 ? 150 : n <= 3 ? 220 : n <= 6 ? 350 : 350 + (n - 6) * 60;
+    const a = sqft * SQM, w = Math.sqrt(a * 1.3), d = a / w;
+    return { key: 'office', name: n <= 6 ? 'Private office' : 'Team office', w, d, h: 3.3, floor: 'carpet', style: 'office', sqft, meta: n + (n === 1 ? ' person' : ' people'), photo: 'office-glass.jpg', href: 'spaces.html#office' };
+  }
+  if (use === 'desks') {
+    const total = Math.max(12, Math.ceil((n + 4) / 6) * 6), benches = total / 6;
+    const cols = Math.max(2, Math.ceil(Math.sqrt(benches * 1.3))), rows = Math.ceil(benches / cols);
+    const w = cols * 5.4 + 6.5, d = rows * 4.6 + 4.2;
+    return { key: 'desks', name: 'Open desks', w, d, h: 3.9, floor: 'epoxy', style: 'loft', sqft: Math.round(w * d / SQM / 50) * 50, meta: n + ' of ' + total + ' desks', total, cols, rows, photo: 'studio-desks.jpg', href: 'spaces.html#work' };
+  }
+  if (use === 'meet' && n > 6) return Object.assign(eventRoom(n), {});
+  return eventRoom(n);
+}
+
+/* ---------- renderer ---------- */
+const canvas = $('#room'), view = $('#view'), stage = $('#stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) { fail(); throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 400);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d2c6, 0.55);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+scene.add(sun, sun.target);
+const warm = []; // evening lamps
+for (let i = 0; i < 6; i++) { const l = new THREE.PointLight(0xffc98a, 0, 0, 2); l.visible = false; scene.add(l); warm.push(l); }
+
+/* ---------- textures drawn on the fly ---------- */
+function canvasTex(w, h, draw, srgb = true) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function skyTex(evening) {
+  return canvasTex(256, 512, (g, w, h) => {
+    const grd = g.createLinearGradient(0, 0, 0, h);
+    if (evening) { grd.addColorStop(0, '#0E1730'); grd.addColorStop(1, '#2C3E63'); } else { grd.addColorStop(0, '#C9DCEB'); grd.addColorStop(1, '#F1F4F5'); }
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    const r = rng(evening ? 7 : 3);
+    let x = -10;
+    while (x < w) { // generic city, nothing you could point at
+      const bw = 30 + r() * 60, bh = 120 + r() * 260;
+      g.fillStyle = evening ? '#0A1122' : 'rgba(184, 199, 212, 0.55)';
+      g.fillRect(x, h - bh, bw - 4, bh);
+      if (evening) for (let yy = h - bh + 8; yy < h - 6; yy += 14) for (let xx = x + 5; xx < x + bw - 10; xx += 10) if (r() > 0.62) { g.fillStyle = r() > 0.3 ? '#F5C56B' : '#E9EEF5'; g.fillRect(xx, yy, 4, 6); }
+      x += bw;
+    }
+  });
+}
+const SKY = { day: skyTex(false), evening: skyTex(true) };
+const woodTex = canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#A3917B'; g.fillRect(0, 0, w, h);
+  const r = rng(11);
+  for (let y = 0; y < h; y += 32) {
+    let x = -r() * 200;
+    while (x < w) { const L = 140 + r() * 180; const s = 0.9 + r() * 0.2; g.fillStyle = `rgb(${163 * s | 0},${145 * s | 0},${123 * s | 0})`; g.fillRect(x + 1, y + 1, L - 2, 30); x += L; }
+  }
+});
+woodTex.wrapS = woodTex.wrapT = THREE.RepeatWrapping;
+const boardTex = canvasTex(512, 256, (g, w, h) => {
+  g.fillStyle = '#FBFBF9'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#1F8A55'; g.lineWidth = 5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(60, 150); g.lineTo(440, 150); g.stroke();
+  [[60, 150, 12], [190, 150, 9], [320, 150, 9], [440, 150, 14]].forEach(([x, y, rr], i) => { g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fillStyle = i === 3 ? '#32B36F' : '#FBFBF9'; g.fill(); g.stroke(); });
+  g.strokeStyle = '#2B2B2B'; g.lineWidth = 3;
+  [[60, 70, 180], [60, 98, 120], [260, 205, 160]].forEach(([x, y, L]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); g.stroke(); });
+});
+
+/* ---------- shared geometry and materials ---------- */
+const GEO = {
+  box: new THREE.BoxGeometry(1, 1, 1),
+  cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 24),
+  sph: new THREE.SphereGeometry(0.5, 20, 14),
+  leaf: new THREE.IcosahedronGeometry(0.5, 1),
+  body: new THREE.CapsuleGeometry(0.17, 0.72, 6, 14),
+  bodyS: new THREE.CapsuleGeometry(0.16, 0.34, 6, 14),
+  head: new THREE.SphereGeometry(0.115, 18, 12)
+};
+const std = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.75, metalness: 0, envMapIntensity: 0.7 }, o));
+const MAT = {
+  white: std(0xF4F3EF), wall: std(0xF3F2ED, { roughness: 0.92 }), wood: std(0xCDB089, { roughness: 0.55 }), woodDark: std(0x6D4A32, { roughness: 0.6 }),
+  ink: std(0x1E1E1D, { roughness: 0.45 }), chair: std(0x2E2E2C, { roughness: 0.8 }), chairLight: std(0xD8D6CF, { roughness: 0.8 }), accent: std(0x2F9E62, { roughness: 0.7 }),
+  steel: std(0xB9BBBD, { roughness: 0.3, metalness: 0.9 }), frame: std(0xB86F5C, { roughness: 0.6 }), frameWood: std(0x7A4E2F, { roughness: 0.6 }), frameWhite: std(0xF7F6F2, { roughness: 0.6 }),
+  brick: std(0x8C5A44, { roughness: 0.95 }), concrete: std(0xD5CFC5, { roughness: 0.85 }),
+  screen: std(0x141415, { roughness: 0.3, emissive: 0x0b0d10 }), laptop: std(0xC9CBCD, { roughness: 0.35, metalness: 0.6 }),
+  plant: std(0x4D8A59, { roughness: 0.9, flatShading: true }), plant2: std(0x6FA36A, { roughness: 0.9, flatShading: true }), pot: std(0xDCD6CA, { roughness: 0.8 }),
+  cloth: std(0xFBFAF7, { roughness: 0.95 }), plate: std(0xFFFFFF, { roughness: 0.35 }), glassware: std(0xE8F0F2, { roughness: 0.05, transparent: true, opacity: 0.45 }),
+  flame: new THREE.MeshBasicMaterial({ color: 0xFFC46B }), bulb: new THREE.MeshBasicMaterial({ color: 0xFFE2A8 }),
+  cushion: std(0xB8B0A3, { roughness: 1 }), sofa: std(0x5B6B62, { roughness: 1 }), bean: std(0xffffff, { roughness: 1 }), stage: std(0x262625, { roughness: 0.6 }),
+  person: std(0xffffff, { roughness: 0.85 }), personDark: std(0x2A2A2C, { roughness: 0.85 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0xDDE7EA, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, envMapIntensity: 1.2 }),
+  sky: new THREE.MeshBasicMaterial({ map: SKY.day }), curtain: std(0xFFFFFF, { roughness: 1, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+  spot: new THREE.MeshBasicMaterial({ color: 0xE9E6DD }), board: std(0xffffff, { map: boardTex, roughness: 0.4 }),
+  plinth: std(0xE2E0DA, { roughness: 1 })
+};
+const FLOORS = {
+  epoxy: std(0xA9A69F, { roughness: 0.2, envMapIntensity: 1.0 }), gloss: std(0xDEDBD4, { roughness: 0.2, envMapIntensity: 1.0 }),
+  concrete: std(0xC7C4BD, { roughness: 0.6 }), carpet: std(0x8F9196, { roughness: 1 }), wood: std(0xffffff, { map: woodTex, roughness: 0.5 })
+};
+const NO_SHADOW = new Set(['glassware', 'flame', 'bulb', 'glass', 'sky', 'curtain', 'spot']);
+const PEOPLE_MATS = new Set(['person', 'personDark']);
+const SHIRTS = ['#2F3A4A', '#7A5C3E', '#4F6B58', '#B4643F', '#D9CBB0', '#3D3D3B', '#8C8A85', '#A7473A', '#6C7FA0', '#C9A35A', '#E7E2D8', '#45525E'];
+const BEANS = ['#2F9E62', '#D9CBB0', '#3D3D3B', '#B4643F', '#6C7FA0'];
+
+/* ---------- a batch turns many small parts into a few instanced meshes ---------- */
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
+class Batch {
+  constructor() { this.parts = new Map(); this.kit = { x: 0, z: 0, ry: 0, c: 1, s: 0, d: 0 }; this.extras = []; this.obstacles = []; }
+  begin(x, z, ry = 0, d = 0) { this.kit = { x, z, ry, c: Math.cos(ry), s: Math.sin(ry), d }; return this; }
+  put(geo, mat, lx, ly, lz, sx, sy, sz, lry = 0, lrx = 0, color = null) {
+    const k = this.kit, key = geo + '|' + mat;
+    let p = this.parts.get(key); if (!p) { p = { geo, mat, list: [] }; this.parts.set(key, p); }
+    p.list.push({ x: k.x + lx * k.c + lz * k.s, y: ly, z: k.z - lx * k.s + lz * k.c, ry: k.ry + lry, rx: lrx, sx, sy, sz, d: k.d, color });
+    return this;
+  }
+  box(mat, lx, ly, lz, sx, sy, sz, lry, lrx) { return this.put('box', mat, lx, ly, lz, sx, sy, sz, lry, lrx); }
+  blocked(x, z, r) { return this.obstacles.some((o) => Math.abs(x - o.x) < o.hw + r && Math.abs(z - o.z) < o.hd + r); }
+}
+
+/* ---------- furniture kits. Every kit faces -z before it is turned. ---------- */
+function chair(B, mat = 'chair') {
+  B.box(mat, 0, 0.46, 0, 0.46, 0.05, 0.46).box(mat, 0, 0.72, 0.21, 0.46, 0.44, 0.05);
+  for (const [x, z] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) B.box('ink', x, 0.22, z, 0.03, 0.44, 0.03);
+}
+function seated(B, i, lz = 0.04) { B.put('bodyS', 'person', 0, 0.84, lz, 1, 1, 1, 0, -0.08, PALETTE(i)).put('head', 'person', 0, 1.24, lz - 0.02, 1, 1, 1, 0, 0, skin(i)); }
+function standing(B, color, skin) {
+  B.put('box', 'personDark', 0, 0.2, 0, 0.27, 0.4, 0.16).put('body', 'person', 0, 0.94, 0, 1, 1, 1, 0, 0, color).put('head', 'person', 0, 1.6, 0, 1, 1, 1, 0, 0, skin);
+}
+function table(B, w, d, h = 0.74, mat = 'wood', legs = 'ink') {
+  B.box(mat, 0, h - 0.02, 0, w, 0.04, d);
+  const lx = w / 2 - 0.06, lz = d / 2 - 0.06;
+  for (const [x, z] of [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]]) B.box(legs, x, (h - 0.04) / 2, z, 0.04, h - 0.04, 0.04);
+}
+function laptop(B, x, z, ry = 0) { // faces a person sitting on its +z side
+  B.put('box', 'laptop', x, 0.745, z, 0.32, 0.015, 0.22, ry);
+  B.put('box', 'screen', x - Math.sin(ry) * 0.12, 0.855, z - Math.cos(ry) * 0.12, 0.32, 0.21, 0.012, ry, -0.28);
+}
+function monitor(B, x, z, ry = 0) { B.put('box', 'screen', x, 1.02, z, 0.56, 0.33, 0.025, ry).put('box', 'ink', x, 0.84, z, 0.04, 0.2, 0.04, ry).put('box', 'ink', x, 0.745, z, 0.22, 0.01, 0.16, ry); }
+function plant(B, x, z, s = 1) {
+  B.put('cyl', 'pot', x, 0.2 * s, z, 0.4 * s, 0.4 * s, 0.4 * s).put('leaf', 'plant', x, 0.78 * s, z, 0.62 * s, 0.75 * s, 0.62 * s).put('leaf', 'plant2', x + 0.12 * s, 1.08 * s, z - 0.08 * s, 0.42 * s, 0.5 * s, 0.42 * s);
+}
+function sofa(B) { B.box('sofa', 0, 0.22, 0, 1.9, 0.44, 0.86).box('sofa', 0, 0.62, 0.34, 1.9, 0.42, 0.18).box('sofa', -0.88, 0.5, 0, 0.16, 0.2, 0.86).box('sofa', 0.88, 0.5, 0, 0.16, 0.2, 0.86).box('cushion', 0, 0.47, -0.04, 1.6, 0.08, 0.66); }
+function desk(B, mine, withPerson, i, mat) {
+  table(B, 1.4, 0.72, 0.74, mat || 'white', 'ink'); monitor(B, 0, -0.18);
+  const k = B.kit, cx = k.x + 0.58 * k.s, cz = k.z + 0.58 * k.c; // chair on the desk's +z side
+  B.begin(cx, cz, k.ry, k.d); chair(B, mine ? 'accent' : 'chairLight'); if (withPerson) seated(B, i);
+  B.begin(k.x, k.z, k.ry, k.d);
+}
+
+/* ---------- the room shell ---------- */
+const shell = { group: null, walls: [], ceiling: null, key: '' };
+function wallObj(len, h, t, openings, style, room) {
+  const g = new THREE.Group(), fills = new THREE.Group(), mats = [];
+  const brickH = style === 'hall' ? 1.05 : 0;
+  const piece = (x0, x1, y0, y1) => {
+    if (x1 - x0 < 0.005 || y1 - y0 < 0.005) return;
+    const add = (a, b, mat) => { const m = new THREE.Mesh(GEO.box, MAT[mat]); m.scale.set(x1 - x0, b - a, t); m.position.set((x0 + x1) / 2, (a + b) / 2, 0); m.castShadow = true; m.receiveShadow = true; g.add(m); };
+    if (brickH && y0 < brickH) { add(y0, Math.min(y1, brickH), 'brick'); if (y1 > brickH) add(brickH, y1, 'wall'); } else add(y0, y1, 'wall');
+  };
+  openings.sort((a, b) => a.a - b.a);
+  let cur = -len / 2;
+  for (const o of openings) {
+    piece(cur, o.a, 0, h); piece(o.a, o.b, 0, o.bottom); piece(o.a, o.b, o.top, h); cur = o.b;
+    if (o.type === 'window') windowFill(fills, o, t, style, room);
+    else if (o.type === 'door') doorFill(fills, o, t);
+    else if (o.type === 'glass') glassFill(fills, o, t);
+  }
+  piece(cur, len / 2, 0, h);
+  g.add(fills); g.userData.fills = fills;
+  return g;
+}
+function bar(parent, mat, x, y, z, sx, sy, sz, shadow = true) { const m = new THREE.Mesh(GEO.box, MAT[mat]); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m; }
+function windowFill(p, o, t, style) {
+  const fm = style === 'hall' ? 'frameWood' : style === 'loft' ? 'frame' : 'frameWhite';
+  const w = o.b - o.a, h = o.top - o.bottom, cx = (o.a + o.b) / 2, cy = (o.top + o.bottom) / 2, f = 0.07;
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), MAT.sky); glass.position.set(cx, cy, -0.02); p.add(glass);
+  const back = glass.clone(); back.rotation.y = Math.PI; back.position.z = -0.03; p.add(back);
+  bar(p, fm, cx, o.top - f / 2, 0.02, w, f, 0.12); bar(p, fm, cx, o.bottom + f / 2, 0.02, w, f, 0.12);
+  bar(p, fm, o.a + f / 2, cy, 0.02, f, h, 0.12); bar(p, fm, o.b - f / 2, cy, 0.02, f, h, 0.12);
+  bar(p, fm, cx, cy, 0.04, w, 0.06, 0.1);
+  if (style === 'hall') { bar(p, fm, cx, cy + h / 4, 0.02, w, 0.035, 0.06); bar(p, fm, cx - w / 6, cy, 0.02, 0.035, h, 0.06); bar(p, fm, cx + w / 6, cy, 0.02, 0.035, h, 0.06); }
+  bar(p, 'frameWhite', cx, o.bottom - 0.02, t / 2 + 0.05, w + 0.16, 0.04, 0.12);
+  if (o.curtain) { // sheer curtain, tied back like the studio photo
+    const geo = new THREE.PlaneGeometry(0.62, h + 0.3, 12, 1), pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i); const pinch = 1 - 0.55 * Math.exp(-Math.pow((y + h * 0.22) / 0.35, 2)); pos.setX(i, x * pinch - (1 - pinch) * 0.12); pos.setZ(i, Math.sin(x * 22) * 0.025); }
+    geo.computeVertexNormals();
+    const c = new THREE.Mesh(geo, MAT.curtain); c.position.set(o.a + 0.36, cy + 0.12, t / 2 + 0.1); p.add(c);
+  }
+}
+function doorFill(p, o, t) {
+  const w = o.b - o.a, h = o.top, cx = (o.a + o.b) / 2;
+  const g = new THREE.Mesh(GEO.box, MAT.glass); g.scale.set(w, h, 0.02); g.position.set(cx, h / 2, 0); p.add(g);
+  bar(p, 'steel', cx, h - 0.04, 0, w, 0.08, 0.06); bar(p, 'steel', cx, 0.05, 0, w, 0.1, 0.05); bar(p, 'steel', cx, h / 2, 0, 0.02, h, 0.05);
+  bar(p, 'steel', cx - 0.12, 1.05, t / 2, 0.025, 0.45, 0.025); bar(p, 'steel', cx + 0.12, 1.05, t / 2, 0.025, 0.45, 0.025);
+}
+function glassFill(p, o, t) {
+  const w = o.b - o.a, h = o.top - o.bottom, cx = (o.a + o.b) / 2;
+  const g = new THREE.Mesh(GEO.box, MAT.glass); g.scale.set(w, h, 0.02); g.position.set(cx, o.bottom + h / 2, 0); p.add(g);
+  const n = Math.max(1, Math.round(w / 1.25));
+  for (let i = 0; i <= n; i++) bar(p, 'ink', o.a + (w * i) / n, o.bottom + h / 2, 0, 0.04, h, 0.05);
+  bar(p, 'ink', cx, o.top - 0.02, 0, w, 0.04, 0.05); bar(p, 'ink', cx, o.bottom + 0.03, 0, w, 0.06, 0.05);
+  if (o.doorAt != null) { bar(p, 'steel', o.doorAt, 1.05, t / 2 + 0.02, 0.025, 0.4, 0.025); bar(p, 'steel', o.doorAt, 1.05, -t / 2 - 0.02, 0.025, 0.4, 0.025); }
+}
+
+function windowRow(len, room, style) { // tall double-hung windows in groups, with piers between
+  const ops = [], piers = [];
+  const ww = style === 'hall' ? 2.6 : style === 'loft' ? 1.15 : 1.1, gap = style === 'hall' ? 0.5 : 0.32;
+  const per = style === 'hall' ? 1 : style === 'loft' ? 3 : 2, pier = style === 'hall' ? 4.3 : 1.2;
+  const bottom = style === 'hall' ? 1.1 : 0.78, top = Math.min(room.h - (style === 'hall' ? 0.9 : 0.55), bottom + (style === 'hall' ? 2.6 : 2.55));
+  const groupW = per * ww + (per - 1) * gap;
+  const usable = len - 1.6;
+  let groups = Math.max(1, Math.floor((usable + pier) / (groupW + pier)));
+  if (style === 'small' || style === 'office') groups = 1;
+  const total = groups * groupW + (groups - 1) * pier;
+  let x = -total / 2, gi = 0;
+  for (let gix = 0; gix < groups; gix++) {
+    for (let i = 0; i < per; i++) { ops.push({ a: x, b: x + ww, bottom, top, type: 'window', curtain: style === 'loft' && gi % 2 === 0 && i < 2 }); x += ww + (i < per - 1 ? gap : 0); }
+    if (gix < groups - 1) { piers.push(x + pier / 2); x += pier; }
+    gi++;
+  }
+  return { ops, piers, bottom, top, total };
+}
+
+function buildShell(room) {
+  if (shell.group) { scene.remove(shell.group); shell.group.traverse((o) => { if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose(); }); }
+  const g = new THREE.Group(); shell.group = g; shell.walls = [];
+  const W = room.w, D = room.d, H = room.h, t = 0.24, style = room.style;
+  // plinth and floor
+  bar(g, 'plinth', 0, -0.16, 0, W + 2 * t + 0.5, 0.3, D + 2 * t + 0.5, false).receiveShadow = true;
+  const fm = FLOORS[room.floor];
+  if (room.floor === 'wood') woodTex.repeat.set(W / 3, D / 3);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W + 2 * t, D + 2 * t), fm); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.001; floor.receiveShadow = true; g.add(floor);
+  if (room.floor === 'concrete') { const band = std(0x5E5B57, { roughness: 0.5 }); for (const z of [-D / 4, D / 4]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.9), band); b.rotation.x = -Math.PI / 2; b.position.set(0, 0.004, z); b.receiveShadow = true; g.add(b); } const b2 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, D), band); b2.rotation.x = -Math.PI / 2; b2.position.set(W * 0.1, 0.005, 0); b2.receiveShadow = true; g.add(b2); }
+
+  // north wall: the windows
+  const north = windowRow(W, room, style);
+  // south wall: the way in
+  let southOps = [];
+  if (style === 'office') southOps = [{ a: -(W / 2), b: W / 2, bottom: 0, top: H - 0.45, type: 'glass', doorAt: -W / 2 + 0.9 }];
+  else if (style === 'small') southOps = [{ a: -W / 2 + 0.8, b: -W / 2 + 1.75, bottom: 0, top: 2.15, type: 'door' }];
+  else southOps = [{ a: -W / 2 + 2.2, b: -W / 2 + 4.0, bottom: 0, top: 2.5, type: 'door' }];
+  const defs = [
+    { len: W + 2 * t, ops: north.ops, pos: [0, -D / 2 - t / 2], ry: 0, n: [0, -1], name: 'north' },
+    { len: W + 2 * t, ops: southOps, pos: [0, D / 2 + t / 2], ry: Math.PI, n: [0, 1], name: 'south' },
+    { len: D, ops: [], pos: [-W / 2 - t / 2, 0], ry: Math.PI / 2, n: [-1, 0], name: 'west' },
+    { len: D, ops: [], pos: [W / 2 + t / 2, 0], ry: -Math.PI / 2, n: [1, 0], name: 'east' }
+  ];
+  for (const d of defs) {
+    const w = wallObj(d.len, H, t, d.ops, style, room);
+    w.position.set(d.pos[0], 0, d.pos[1]); w.rotation.y = d.ry;
+    const inner = new THREE.Vector3(d.pos[0] - d.n[0] * t / 2, 0, d.pos[1] - d.n[1] * t / 2);
+    shell.walls.push({ obj: w, n: new THREE.Vector3(d.n[0], 0, d.n[1]), p: inner, s: 1, name: d.name });
+    g.add(w);
+  }
+  const N = shell.walls[0].obj;
+  // piers, heaters and pipes on the window wall (inside face is local +z)
+  if (style !== 'office' && style !== 'small') {
+    for (const x of north.piers) bar(N, style === 'hall' ? 'concrete' : 'wall', x, H / 2, t / 2 + 0.14, style === 'hall' ? 0.8 : 0.55, H, 0.3);
+    bar(N, 'white', 0, H - 0.32, t / 2 + 0.28, W, 0.1, 0.1).castShadow = false;
+  }
+  for (const o of north.ops) if (style !== 'hall') bar(N, 'white', (o.a + o.b) / 2, 0.22, t / 2 + 0.08, (o.b - o.a) + 0.2, 0.32, 0.12);
+
+  // hall columns
+  room.obstacles = [];
+  if (style === 'hall') {
+    const sp = 8.4;
+    for (let x = -W / 2 + sp; x < W / 2 - 3; x += sp) for (let z = -D / 2 + sp * 0.95; z < D / 2 - 3; z += sp) {
+      bar(g, 'concrete', x, H / 2, z, 0.62, H, 0.62); bar(g, 'woodDark', x, H - 0.25, z, 0.9, 0.3, 0.9);
+      room.obstacles.push({ x, z, hw: 0.45, hd: 0.45 });
+    }
+  }
+
+  // ceiling, shown only once you're inside
+  const c = new THREE.Group();
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.5, D + 0.5), MAT[style === 'hall' ? 'concrete' : 'wall']); ceil.rotation.x = Math.PI / 2; ceil.position.y = H; c.add(ceil);
+  const beamMat = style === 'hall' ? 'woodDark' : 'wall';
+  for (let x = -W / 2 + 3.2; x < W / 2 - 1; x += style === 'hall' ? 4.2 : 3.6) bar(c, beamMat, x, H - 0.22, 0, 0.34, 0.44, D, false);
+  const spots = [];
+  if (style !== 'office') {
+    const rowsZ = []; for (let z = -D / 2 + 2.2; z < D / 2 - 1; z += style === 'small' ? 10 : 3.8) rowsZ.push(z);
+    if (style === 'small') rowsZ.splice(0, rowsZ.length, 0);
+    for (const z of rowsZ) {
+      bar(c, 'ink', 0, H - 0.46, z, W - 2, 0.035, 0.05, false);
+      for (let x = -W / 2 + 1.6; x < W / 2 - 1.4; x += 1.7) { bar(c, 'ink', x, H - 0.55, z, 0.09, 0.15, 0.09, false); const s = new THREE.Mesh(GEO.cyl, MAT.spot); s.scale.set(0.06, 0.01, 0.06); s.position.set(x, H - 0.63, z); c.add(s); spots.push(s); }
+    }
+    bar(c, 'white', 0, H - 0.75, -D / 2 + 1.6, W - 1, 0.09, 0.09, false);
+  } else {
+    for (let z = -D / 4; z <= D / 4 + 0.01; z += Math.max(D / 2, 1)) { const p = bar(c, 'white', 0, H - 0.08, z, W * 0.6, 0.06, 0.25, false); }
+  }
+  c.visible = false; g.add(c); shell.ceiling = c; shell.spots = spots;
+  scene.add(g);
+  fitSun(room);
+}
+function fitSun(room) {
+  const L = Math.max(room.w, room.d);
+  sun.position.set(-L * 0.25, L * 0.62, -L * 0.95); sun.target.position.set(0, 0, 0);
+  const sc = sun.shadow.camera, r = L * 0.85;
+  sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 0.5; sc.far = L * 3; sc.updateProjectionMatrix();
+}
+
+/* ---------- screens with words on them ---------- */
+let screenMesh = null, screenDraw = null;
+function makeScreen(B, x, y, z, w, ry, draw, live = false) {
+  const h = w * 9 / 16;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 576;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+  m.position.set(x, y, z); m.rotation.y = ry;
+  const bezel = new THREE.Mesh(GEO.box, MAT.ink); bezel.scale.set(w + 0.08, h + 0.08, 0.04); bezel.position.set(0, 0, -0.03); m.add(bezel);
+  B.extras.push(m);
+  screenMesh = { canvas: c, tex, draw, live };
+  redrawScreen();
+}
+function redrawScreen() { if (!screenMesh) return; const g = screenMesh.canvas.getContext('2d'); screenMesh.draw(g, 1024, 576); screenMesh.tex.needsUpdate = true; }
+function slide(title, sub) {
+  return (g, w, h) => {
+    g.fillStyle = '#141414'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#F6F6F3'; g.lineWidth = 3; g.beginPath(); g.moveTo(88, 120); g.lineTo(200, 120); g.stroke();
+    g.fillStyle = '#141414'; g.strokeStyle = '#F6F6F3'; g.beginPath(); g.arc(92, 120, 10, 0, 7); g.fill(); g.stroke();
+    g.fillStyle = '#32B36F'; g.beginPath(); g.arc(200, 120, 12, 0, 7); g.fill();
+    g.fillStyle = '#F6F6F3'; g.font = '500 92px Geist, Helvetica, Arial, sans-serif'; g.fillText(title, 84, 330);
+    g.fillStyle = '#8A8A84'; g.font = '400 36px "Geist Mono", ui-monospace, monospace'; g.fillText(sub, 88, 410);
+  };
+}
+function countdown() {
+  return (g, w, h) => {
+    const s = 48 * 3600 - 1 - Math.floor((performance.now() / 1000) % (48 * 3600));
+    const hh = String(Math.floor(s / 3600)).padStart(2, '0'), mm = String(Math.floor(s / 60) % 60).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+    g.fillStyle = '#0F1110'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#8A8A84'; g.font = '400 34px "Geist Mono", ui-monospace, monospace'; g.fillText('time left to build', 92, 150);
+    g.fillStyle = '#32B36F'; g.font = '500 196px "Geist Mono", ui-monospace, monospace'; g.fillText(hh + ':' + mm + ':' + ss, 80, 360);
+    g.fillStyle = '#2A2D2B'; g.fillRect(92, 430, 840, 8); g.fillStyle = '#32B36F'; g.fillRect(92, 430, 840 * (1 - s / (48 * 3600)), 8);
+  };
+}
+
+/* ---------- layouts ---------- */
+const PALETTE = (i) => SHIRTS[Math.floor(rng(i * 9301 + 49297)() * SHIRTS.length)];
+const SKIN = ['#C8A487', '#8D6448', '#E2C2A5', '#5E4332', '#B98A68'];
+const skin = (i) => SKIN[Math.floor(rng(i * 7919 + 13)() * SKIN.length)];
+
+function frontScreen(B, room, n, title, sub, stageH = 0) {
+  const W = room.w, D = room.d, H = room.h;
+  const sw = clamp(Math.min(D * 0.42, (H - stageH - 1.2) * 16 / 9), 1.4, 9);
+  const sh = sw * 9 / 16;
+  const y = clamp(stageH + 1.25 + sh / 2, 1.3, H - 0.35 - sh / 2);
+  makeScreen(B, -W / 2 + 0.05, y, 0, sw, Math.PI / 2, title === 'countdown' ? countdown() : slide(title, sub), title === 'countdown');
+  return sw;
+}
+
+function layTalk(B, room, n, people) {
+  const W = room.w, D = room.d;
+  const tiny = W < 8;
+  const stageD = tiny ? 0 : clamp(W * 0.11, 2.2, 6), stageH = tiny ? 0 : room.key === 'hall' ? 0.6 : 0.36, stageW = clamp(D * 0.55, 3.5, 16);
+  if (!tiny) {
+    B.begin(-W / 2 + stageD / 2, 0, 0, 0).box('stage', 0, stageH / 2, 0, stageD, stageH, stageW);
+    B.begin(-W / 2 + stageD * 0.62, -stageW * 0.18, faceRy(1, 0.3), 0.05).box('wood', 0, stageH + 0.55, 0, 0.55, 1.1, 0.42);
+    plant(B.begin(-W / 2 + 0.6, -stageW / 2 - 0.5, 0, 0.1), 0, 0, 1.2); plant(B.begin(-W / 2 + 0.6, stageW / 2 + 0.5, 0, 0.1), 0, 0, 1.2);
+    B.obstacles.push({ x: -W / 2 + stageD / 2, z: 0, hw: stageD / 2 + 0.3, hd: stageW / 2 });
+  }
+  frontScreen(B, room, n, 'Your talk here', fmt(n) + ' seats · Founder Space', stageH);
+  const xa = -W / 2 + (tiny ? 2.2 : stageD + 1.7), xb = W / 2 - 1.3, za = -D / 2 + 0.9, zb = D / 2 - 0.9;
+  const seatW = 0.56, aisle = n > 24 ? 1.3 : 0;
+  const maxPer = 2 * Math.floor(((zb - za) - aisle) / 2 / seatW);
+  let per = Math.min(maxPer, Math.max(4, Math.round(Math.sqrt(n * 2.2)) & ~1));
+  let rows = Math.ceil(n / per);
+  let pitch = 0.95; if (rows * pitch > xb - xa) pitch = Math.max(0.78, (xb - xa) / rows);
+  if (rows * pitch > xb - xa) { per = maxPer; rows = Math.ceil(n / per); pitch = Math.max(0.78, Math.min(0.95, (xb - xa) / rows)); }
+  const Rb = Math.max(7, (zb - za) * 1.1), xf = xa - Rb;
+  let placed = 0, idx = 0;
+  for (let r = 0; r < rows && placed < n; r++) {
+    const rr = Rb + r * pitch;
+    const inRow = Math.min(per, n - placed);
+    const half = aisle ? Math.ceil(inRow / 2) : inRow;
+    const sides = aisle ? [[-1, half], [1, inRow - half]] : [[0, inRow]];
+    for (const [side, cnt] of sides) for (let k = 0; k < cnt; k++) {
+      let lat;
+      if (side === 0) lat = (k - (cnt - 1) / 2) * seatW;
+      else lat = side * (aisle / 2 + seatW / 2 + k * seatW);
+      const th = lat / rr, x = xf + rr * Math.cos(th), z = rr * Math.sin(th);
+      if (z < za - 0.2 || z > zb + 0.2 || B.blocked(x, z, 0.3)) continue;
+      const d = Math.hypot(x - xa, z) ;
+      B.begin(x, z, faceRy(xf - x, -z), d); chair(B); if (people) seated(B, idx);
+      idx++; placed++;
+    }
+  }
+  return {
+    summary: tiny ? fmt(n) + ' chairs facing a screen' : fmt(placed) + ' seats in curved rows, a stage and a big screen',
+    entry: { pos: [Math.min(W / 2 - 0.6, xb + 0.5), 0], look: [-W / 2, 1.9, 0] }
+  };
+}
+
+function layWorkshop(B, room, n, people) {
+  const W = room.w, D = room.d, tiny = W < 8;
+  const sw = frontScreen(B, room, n, 'Workshop', fmt(n) + ' people · hands on');
+  B.begin(-W / 2 + 1.4, -Math.min(D * 0.3, 2.6), faceRy(1, 0), 0); table(B, 1.6, 0.7, 0.74, 'wood'); laptop(B, 0, 0);
+  const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), MAT.board); wb.position.set(-W / 2 + 0.03, 1.55, Math.min(D / 2 - 1.4, sw / 2 + 1.5)); wb.rotation.y = Math.PI / 2; if (!tiny) B.extras.push(wb);
+  const tw = 1.5, tz = 0.32, gap = 0.35, pitch = 1.75, aisle = n > 16 ? 1.4 : 0;
+  const xa = -W / 2 + (tiny ? 2.4 : 3.6), xb = W / 2 - 1.2, za = -D / 2 + 0.9, zb = D / 2 - 0.9;
+  const tables = Math.ceil(n / 2);
+  const maxPer = 2 * Math.floor(((zb - za) - aisle) / 2 / (tw + gap)) || 1;
+  let per = Math.min(maxPer, Math.max(2, Math.round(Math.sqrt(tables * 1.6)) & ~1 || 2));
+  let rows = Math.ceil(tables / per), p = pitch;
+  if (rows * p > xb - xa) { per = maxPer; rows = Math.ceil(tables / per); p = Math.max(1.35, (xb - xa) / rows); }
+  let seat = 0;
+  for (let r = 0; r < rows && seat < n; r++) {
+    const x = xa + r * p + 0.3;
+    const inRow = Math.min(per, Math.ceil((n - seat) / 2));
+    const half = aisle ? Math.ceil(inRow / 2) : inRow;
+    const sides = aisle ? [[-1, half], [1, inRow - half]] : [[0, inRow]];
+    for (const [side, cnt] of sides) for (let k = 0; k < cnt && seat < n; k++) {
+      const z = side === 0 ? (k - (cnt - 1) / 2) * (tw + gap) : side * (aisle / 2 + tw / 2 + k * (tw + gap));
+      if (B.blocked(x, z, 0.9)) continue;
+      B.begin(x, z, faceRy(-1, 0), Math.hypot(x - xa, z)); table(B, tw, 0.6, 0.74, 'white');
+      for (const s of [-0.37, 0.37]) { if (seat >= n) break; laptop(B, s, -0.02); B.begin(x + 0.55, z - s, faceRy(-1, 0), B.kit.d); chair(B); if (people) seated(B, seat); seat++; B.begin(x, z, faceRy(-1, 0), B.kit.d); }
+    }
+  }
+  return { summary: fmt(Math.ceil(n / 2)) + ' tables for two, facing a screen and a whiteboard', entry: { pos: [W / 2 - 0.7, aisle ? 0 : D / 2 - 0.8], look: [-W / 2, 1.6, 0] } };
+}
+
+function layHack(B, room, n, people) {
+  const W = room.w, D = room.d, H = room.h;
+  frontScreen(B, room, n, 'countdown', '');
+  const xa = -W / 2 + 3.0, xb = W / 2 - (W > 12 ? 3.6 : 1.4), za = -D / 2 + 1.6, zb = D / 2 - 1.6;
+  // snack bar along the east wall
+  if (W > 12) {
+    const L = Math.min(D * 0.5, 9);
+    B.begin(W / 2 - 0.55, D / 2 - L / 2 - 1.2, faceRy(-1, 0), 0).box('white', 0, 0.47, 0, L, 0.94, 0.7).box('wood', 0, 0.955, 0, L + 0.04, 0.04, 0.74);
+    const r = rng(5); for (let i = 0; i < L / 0.45; i++) B.put('cyl', i % 3 ? 'plate' : 'flame', -L / 2 + 0.3 + i * 0.45, 1.03, -0.05 + r() * 0.1, 0.1, 0.12, 0.1);
+    B.obstacles.push({ x: W / 2 - 0.55, z: D / 2 - L / 2 - 1.2, hw: 0.9, hd: L / 2 + 0.3 });
+    // bean bags in a corner
+    const r2 = rng(9);
+    for (let i = 0; i < Math.min(10, 3 + Math.floor(n / 40)); i++) { const bx = W / 2 - 1.2 - r2() * 2.4, bz = -D / 2 + 1.0 + r2() * 2.6; if (B.blocked(bx, bz, 0.5)) continue; B.begin(bx, bz, r2() * 6, 0.2).put('sph', 'bean', 0, 0.28, 0, 0.85, 0.56, 0.85, 0, 0, BEANS[i % BEANS.length]); }
+    B.obstacles.push({ x: W / 2 - 2.4, z: -D / 2 + 2.3, hw: 1.8, hd: 1.6 });
+  }
+  let size = 4, slots = [];
+  const cx = (xa + xb) / 2;
+  for (size of [4, 6, 8]) {
+    const tl = (size / 2) * 0.8 + 0.2, px = tl + 1.7, pz = 2.9;
+    const cols = Math.max(1, Math.floor((xb - xa) / px) + 1), rowsMax = Math.max(1, Math.floor((zb - za) / pz) + 1);
+    slots = [];
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rowsMax; j++) { const x = cols === 1 ? cx : xa + i * ((xb - xa) / (cols - 1)), z = rowsMax === 1 ? 0 : za + j * ((zb - za) / (rowsMax - 1)); if (!B.blocked(x, z, tl / 2 + 0.6)) slots.push([x, z]); }
+    if (slots.length * size >= n) break;
+  }
+  const need = Math.ceil(n / size);
+  // fill from the middle of the room out, at an even spacing
+  slots.sort((a, b) => Math.hypot(a[0] - cx, a[1] * 1.2) - Math.hypot(b[0] - cx, b[1] * 1.2));
+  slots = slots.slice(0, need);
+  const tl = (size / 2) * 0.8 + 0.2;
+  let seat = 0, used = 0;
+  for (const [x, z] of slots) {
+    if (seat >= n) break; used++;
+    B.begin(x, z, 0, Math.hypot(x - cx, z)); table(B, tl, 1.2, 0.74, 'white');
+    monitor(B, 0, 0); B.put('box', 'screen', 0, 1.02, 0.02, 0.56, 0.33, 0.025, Math.PI);
+    const k = B.kit;
+    for (let i = 0; i < size / 2; i++) for (const sz of [-0.62, 0.62]) {
+      if (seat >= n) break;
+      const sx = (i - (size / 2 - 1) / 2) * 0.8;
+      B.begin(k.x, k.z, 0, k.d); laptop(B, sx, sz * 0.45, sz < 0 ? Math.PI : 0);
+      B.begin(x + sx, z + sz * 1.05, faceRy(0, sz < 0 ? 1 : -1), k.d); chair(B); if (people) seated(B, seat); seat++;
+    }
+  }
+  return { summary: fmt(used) + ' team tables of ' + size + ', a countdown screen, snacks and bean bags', entry: { pos: [W / 2 - 0.8, D / 2 - 0.8], look: [-W / 2, 1.5, -D * 0.15] } };
+}
+
+function layDinner(B, room, n, people) {
+  const W = room.w, D = room.d, H = room.h;
+  const pitchSeat = 0.68, rowPitch = 2.9;
+  const Lmax = W - (W > 10 ? 4.5 : 1.8), maxRows = Math.max(1, Math.floor((D - 2.2) / rowPitch));
+  let rows = 1; while (rows < maxRows && Math.ceil(n / rows / 2) * pitchSeat > Lmax) rows++;
+  if (n > 40) rows = Math.max(rows, Math.min(maxRows, Math.ceil(n / 70)));
+  const perRow = Math.ceil(n / rows), perSide = Math.ceil(perRow / 2);
+  const L = perSide * pitchSeat + 0.5;
+  const lines = new THREE.BufferGeometry(), verts = [];
+  let seat = 0;
+  for (let r = 0; r < rows; r++) {
+    const z = (r - (rows - 1) / 2) * rowPitch;
+    let segStart = -L / 2;
+    // split around hall columns
+    const xs = []; for (let k = 0; k < perSide; k++) xs.push(-L / 2 + 0.25 + pitchSeat / 2 + k * pitchSeat);
+    B.begin(0, z, 0, 0);
+    const okX = xs.filter((x) => !B.blocked(x, z, 0.6));
+    if (!okX.length) continue;
+    // tables as runs between gaps
+    let runStart = okX[0], prev = okX[0];
+    const runs = [];
+    for (let i = 1; i <= okX.length; i++) { const x = okX[i]; if (x === undefined || x - prev > pitchSeat * 1.5) { runs.push([runStart, prev]); runStart = x; } prev = x; }
+    for (const [a, b] of runs) {
+      const len = b - a + pitchSeat + 0.3, mx = (a + b) / 2;
+      B.begin(mx, z, 0, Math.abs(mx) * 0.3 + Math.abs(z)); table(B, len, 0.95, 0.75, 'cloth', 'ink');
+      for (let x = a + 0.6; x < b; x += 1.4) { B.put('cyl', 'pot', x - mx, 0.79, 0, 0.07, 0.08, 0.07).put('cyl', 'flame', x - mx, 0.86, 0, 0.025, 0.06, 0.025); }
+      // pendant lights over the table
+      for (let x = a; x <= b + 0.01; x += 2.0) { B.put('sph', 'bulb', x - mx, H - 1.35, 0, 0.16, 0.16, 0.16); verts.push(x, H - 1.27, z, x, H, z); }
+    }
+    for (const x of okX) for (const side of [-1, 1]) {
+      if (seat >= n) break;
+      const cz = z + side * 0.74;
+      B.begin(x, cz, faceRy(0, -side), Math.abs(x) * 0.3 + Math.abs(z)); chair(B, 'chairLight');
+      B.put('cyl', 'plate', 0, 0.765, -0.42, 0.27, 0.012, 0.27).put('cyl', 'glassware', 0.2, 0.82, -0.55, 0.07, 0.13, 0.07);
+      if (people) seated(B, seat);
+      seat++;
+    }
+  }
+  lines.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  B.extras.push(new THREE.LineSegments(lines, new THREE.LineBasicMaterial({ color: 0x2a2a28 })));
+  plant(B.begin(-W / 2 + 0.7, -D / 2 + 0.7, 0, 0.3), 0, 0, 1.3); plant(B.begin(-W / 2 + 0.7, D / 2 - 0.7, 0, 0.3), 0, 0, 1.3);
+  return {
+    summary: rows === 1 ? 'One long table for ' + fmt(n) + ', candles and pendant lights' : fmt(rows) + ' long tables for ' + fmt(n) + ', candles and pendant lights',
+    entry: { pos: [W / 2 - 0.8, D / 2 - 0.8], look: [0, 1.0, 0] }
+  };
+}
+
+function laySocial(B, room, n, people) {
+  const W = room.w, D = room.d, H = room.h, r = rng(21);
+  const barL = clamp(D * 0.55, 2, 14);
+  if (W > 8) {
+    B.begin(-W / 2 + 0.9, 0, faceRy(1, 0), 0).box('woodDark', 0, 0.52, 0, barL, 1.04, 0.7).box('white', 0, 1.06, 0, barL + 0.05, 0.04, 0.76);
+    for (let x = -barL / 2 + 0.3; x < barL / 2; x += 0.35) B.put('cyl', 'glassware', x, 1.15, 0.1 * (r() - 0.5), 0.07, 0.14, 0.07);
+    B.obstacles.push({ x: -W / 2 + 0.9, z: 0, hw: 1.6, hd: barL / 2 + 0.3 });
+    // lounge corner
+    B.begin(W / 2 - 1.6, -D / 2 + 1.2, faceRy(0, 1), 0.2); sofa(B);
+    B.begin(W / 2 - 1.6, -D / 2 + 2.4, 0, 0.25); table(B, 1.0, 0.6, 0.42, 'wood', 'ink');
+    B.begin(W / 2 - 3.3, -D / 2 + 2.0, faceRy(1, -0.2), 0.25); sofa(B);
+    B.obstacles.push({ x: W / 2 - 2.4, z: -D / 2 + 1.9, hw: 2.2, hd: 1.6 });
+  }
+  const tables = Math.max(1, Math.ceil(n / 7));
+  const xa = -W / 2 + (W > 8 ? 3.4 : 1.2), xb = W / 2 - 1.3, za = -D / 2 + 1.3, zb = D / 2 - 1.3;
+  const area = (xb - xa) * (zb - za), sp = Math.max(1.9, Math.min(4.5, Math.sqrt(area / tables)));
+  const pts = [];
+  for (let x = xa + sp / 2; x < xb; x += sp) for (let z = za + sp / 2; z < zb; z += sp) { const jx = x + (r() - 0.5) * sp * 0.4, jz = z + (r() - 0.5) * sp * 0.4; if (!B.blocked(jx, jz, 0.9)) pts.push([jx, jz]); }
+  const cx = (xa + xb) / 2; pts.sort((a, b) => Math.hypot(a[0] - cx, a[1]) - Math.hypot(b[0] - cx, b[1]));
+  const use = pts.slice(0, tables);
+  let guest = 0;
+  for (const [x, z] of use) {
+    B.begin(x, z, 0, Math.hypot(x - cx, z)).put('cyl', 'white', 0, 1.04, 0, 0.7, 0.03, 0.7).put('cyl', 'ink', 0, 0.52, 0, 0.06, 1.04, 0.06).put('cyl', 'ink', 0, 0.01, 0, 0.44, 0.02, 0.44);
+    B.put('cyl', 'glassware', 0.12, 1.12, 0.05, 0.07, 0.13, 0.07);
+    const k = Math.min(n - guest, 4 + Math.floor(r() * 4));
+    for (let i = 0; i < k && people; i++) {
+      const a = (i / k) * Math.PI * 2 + r() * 0.4, rr = 0.72 + r() * 0.25;
+      const gx = x + Math.cos(a) * rr, gz = z + Math.sin(a) * rr;
+      B.begin(gx, gz, faceRy(x - gx, z - gz), Math.hypot(x - cx, z) + 0.2); standing(B, PALETTE(guest), skin(guest)); guest++;
+    }
+  }
+  // anyone left mingles in small groups
+  let tries = 0;
+  while (people && guest < n && tries < n * 4) {
+    tries++;
+    const gx = lerp(xa, xb, r()), gz = lerp(za, zb, r());
+    if (B.blocked(gx, gz, 0.5)) continue;
+    const k = Math.min(n - guest, 2 + Math.floor(r() * 3));
+    for (let i = 0; i < k; i++) { const a = (i / k) * Math.PI * 2, px = gx + Math.cos(a) * 0.5, pz = gz + Math.sin(a) * 0.5; B.begin(px, pz, faceRy(gx - px, gz - pz), Math.hypot(px - cx, pz) + 0.3); standing(B, PALETTE(guest), skin(guest)); guest++; }
+  }
+  // string lights, swinging between the long walls
+  const verts = [], bulbs = [];
+  const spans = Math.max(2, Math.round(W / 3.2));
+  for (let i = 0; i <= spans; i++) {
+    const x = -W / 2 + 1 + (i / spans) * (W - 2), yTop = H - 0.25, sag = Math.min(1.2, D * 0.06);
+    let prev = null;
+    for (let s = 0; s <= 24; s++) {
+      const t = s / 24, z = -D / 2 + 0.3 + t * (D - 0.6), y = yTop - sag * 4 * t * (1 - t), xx = x + Math.sin(t * Math.PI) * (i % 2 ? 0.8 : -0.8);
+      if (prev) verts.push(prev[0], prev[1], prev[2], xx, y, z); prev = [xx, y, z];
+      if (s % 2 === 1) bulbs.push([xx, y - 0.06, z]);
+    }
+  }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  B.extras.push(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x3a3a36 })));
+  for (const [x, y, z] of bulbs) { B.begin(x, z, 0, 0.9); B.put('sph', 'bulb', 0, y, 0, 0.09, 0.09, 0.09); }
+  return { summary: fmt(use.length) + ' high tables, a bar, lounge seats and string lights', entry: { pos: [W / 2 - 0.9, D / 2 - 0.9], look: [-W * 0.2, 1.5, 0] } };
+}
+
+function layMeet(B, room, n, people) {
+  const W = room.w, D = room.d;
+  const perSide = Math.ceil((n - (n > 8 ? 2 : 0)) / 2), ends = n > 8 ? 2 : 0;
+  const L = Math.max(1.6, perSide * 0.78 + 0.5), T = n > 12 ? 1.4 : 1.1;
+  const cx = W < 8 ? 0.3 : 0;
+  B.begin(cx, 0, 0, 0); table(B, L, T, 0.74, 'wood', 'ink');
+  let seat = 0;
+  for (let k = 0; k < perSide; k++) for (const side of [-1, 1]) {
+    if (seat >= n - ends) break;
+    const x = cx - L / 2 + 0.5 + k * 0.78 + 0.14;
+    B.begin(x, side * (T / 2 + 0.38), faceRy(0, -side), Math.abs(x)); chair(B); if (people) seated(B, seat); seat++;
+  }
+  for (const side of [-1, 1]) { if (seat >= n) break; const x = cx + side * (L / 2 + 0.42); B.begin(x, 0, faceRy(-side, 0), Math.abs(x)); chair(B); if (people) seated(B, seat); seat++; }
+  makeScreen(B, -W / 2 + 0.05, 1.45, 0, W < 8 ? 1.5 : 2.4, Math.PI / 2, slide('Weekly sync', fmt(n) + ' people'));
+  const wb = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), MAT.board); wb.position.set(W / 2 - 0.03, 1.5, 0); wb.rotation.y = -Math.PI / 2; B.extras.push(wb);
+  plant(B.begin(W / 2 - 0.6, -D / 2 + 0.6, 0, 0.2), 0, 0, 1.1);
+  if (W > 10) { B.begin(W / 2 - 1.5, D / 2 - 1.1, faceRy(0, -1), 0.3); sofa(B); }
+  return { summary: 'A table for ' + fmt(n) + ' with a screen and a whiteboard', entry: { pos: [W / 2 - 0.6, D / 2 - 0.6], look: [-W / 2, 1.2, 0] } };
+}
+
+function layOffice(B, room, n, people) {
+  const W = room.w, D = room.d;
+  let seat = 0, round = false;
+  if (n <= 2) {
+    for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 1.6; B.begin(x, -D / 2 + 0.55, 0, i * 0.2); desk(B, false, people, i, 'wood'); }
+  } else {
+    // benches of desks facing each other, split into as many benches as the room needs
+    const perSideMax = Math.max(1, Math.floor((W - 1.6) / 1.45)), cap = perSideMax * 2;
+    const nb = Math.ceil(n / cap), perBench = Math.ceil(n / nb), perSide = Math.ceil(perBench / 2), L = perSide * 1.45;
+    round = n >= 4 && W / 2 - (-W / 2 + 0.8 + L) >= 2.5 && D > 4.2;
+    const x0 = round ? -W / 2 + 0.8 + 0.72 : -L / 2 + 0.72;
+    const pitch = 3.2, z0 = -((nb - 1) * pitch) / 2 - (nb > 1 ? 0 : 0.15);
+    for (let b = 0; b < nb; b++) {
+      const cz = z0 + b * pitch;
+      for (let k = 0; k < perSide; k++) for (const side of [-1, 1]) {
+        if (seat >= n || seat >= (b + 1) * perBench) break;
+        B.begin(x0 + k * 1.45, cz + side * 0.37, side < 0 ? Math.PI : 0, (b * perSide + k) * 0.08); desk(B, false, people, seat, 'white'); seat++;
+      }
+    }
+  }
+  if (round) { // a round table for quick talks
+    const tx = W / 2 - 1.2, tz = D / 2 - 1.3;
+    B.begin(tx, tz, 0, 0.5).put('cyl', 'wood', 0, 0.73, 0, 1.0, 0.04, 1.0).put('cyl', 'ink', 0, 0.36, 0, 0.07, 0.72, 0.07);
+    for (let i = 0; i < 3; i++) { const a = i * 2.1 + 0.5; B.begin(tx + Math.cos(a) * 0.8, tz + Math.sin(a) * 0.8, faceRy(-Math.cos(a), -Math.sin(a)), 0.55); chair(B, 'chairLight'); }
+  }
+  plant(B.begin(W / 2 - 0.45, -D / 2 + 0.45, 0, 0.6), 0, 0, 1.1); if (W > 5) plant(B.begin(-W / 2 + 0.45, -D / 2 + 0.45, 0, 0.6), 0, 0, 0.9);
+  const wb = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(2.4, D * 0.5), 1.1), MAT.board); wb.position.set(-W / 2 + 0.03, 1.5, 0); wb.rotation.y = Math.PI / 2; B.extras.push(wb);
+  const what = n <= 2 ? (n === 1 ? 'A desk by the window' : 'Two desks by the window') : fmt(n) + ' desks' + (round ? ', a round table for quick talks' : '') + ' and a whiteboard';
+  return { summary: what + '. A door that locks.', entry: { pos: [-W / 2 + 0.9, D / 2 - 0.5], look: [W * 0.15, 1.2, -D / 2] } };
+}
+
+function layDesks(B, room, n, people) {
+  const W = room.w, D = room.d, total = room.total, cols = room.cols, rowsB = room.rows;
+  const bx = 5.4, bz = 4.6;
+  let idx = 0;
+  // benches of six, yours first (nearest the windows)
+  const benches = [];
+  for (let r = 0; r < rowsB; r++) for (let c = 0; c < cols; c++) benches.push([(c - (cols - 1) / 2) * bx + 0.4, (r - (rowsB - 1) / 2) * bz + 0.3]);
+  for (const [cx, cz] of benches) {
+    for (let k = 0; k < 3; k++) for (const side of [-1, 1]) {
+      if (idx >= total) break;
+      const mine = idx < n; const x = cx + (k - 1) * 1.45, z = cz + side * 0.37;
+      B.begin(x, z, side < 0 ? Math.PI : 0, mine ? idx * 0.05 : 0.6 + idx * 0.01); desk(B, mine, people && mine, idx, mine ? 'wood' : 'white'); idx++;
+    }
+    if (idx <= total) B.begin(cx, cz, 0, 0.5).box('frameWhite', 0, 1.0, 0, 4.3, 0.45, 0.03);
+  }
+  // lockers on the west wall, two phone booths on the east
+  B.begin(-W / 2 + 0.35, 0, faceRy(1, 0), 0.8);
+  const lockN = Math.max(4, Math.floor((D - 3) / 0.6));
+  for (let i = 0; i < lockN; i++) { const lx = (i - (lockN - 1) / 2) * 0.6; B.box('frameWhite', lx, 0.95, 0, 0.58, 1.9, 0.5).box(i % 4 === 0 ? 'accent' : 'ink', lx + 0.2, 1.0, -0.26, 0.02, 0.12, 0.02); }
+  for (let i = 0; i < 2; i++) {
+    const z = -D / 2 + 1.6 + i * 1.6;
+    B.begin(W / 2 - 0.85, z, faceRy(-1, 0), 0.9).box('ink', 0, 1.15, 0.6, 1.3, 2.3, 0.05).box('ink', -0.63, 1.15, 0, 0.04, 2.3, 1.2).box('ink', 0.63, 1.15, 0, 0.04, 2.3, 1.2).box('ink', 0, 2.3, 0, 1.3, 0.05, 1.2).box('glass', 0, 1.15, -0.6, 1.24, 2.25, 0.02).box('wood', 0, 0.75, 0.35, 0.8, 0.04, 0.4);
+  }
+  plant(B.begin(W / 2 - 0.6, D / 2 - 0.6, 0, 0.8), 0, 0, 1.3); plant(B.begin(-W / 2 + 1.2, -D / 2 + 0.6, 0, 0.8), 0, 0, 1.1);
+  return { summary: 'Your ' + fmt(n) + (n === 1 ? ' desk' : ' desks') + ' (in green) on a shared floor, with phone booths and lockers', entry: { pos: [W / 2 - 1.2, D / 2 - 1.0], look: [-W * 0.1, 1.2, -D / 2] } };
+}
+const LAYOUTS = { talk: layTalk, workshop: layWorkshop, hack: layHack, dinner: layDinner, social: laySocial, meet: layMeet, office: layOffice, desks: layDesks };
+
+/* ---------- building and animating the furniture ---------- */
+const layout = { group: null, parts: [], key: '', anim: false, prev: new Map() };
+function buildLayout(room, use, n, people, sameKind) {
+  const B = new Batch(); B.obstacles = (room.obstacles || []).slice();
+  screenMesh = null;
+  const info = LAYOUTS[use](B, room, n, true);
+  // normalise the stagger so the whole room lands in about a second
+  let maxD = 0; for (const p of B.parts.values()) for (const it of p.list) maxD = Math.max(maxD, it.d);
+  const span = reduce ? 0 : Math.min(1.1, 0.5 + maxD * 0.02);
+  const g = new THREE.Group(), parts = [], now = performance.now() / 1000, prev = layout.prev, nextPrev = new Map();
+  for (const [key, p] of B.parts) {
+    const N = p.list.length, mesh = new THREE.InstancedMesh(GEO[p.geo], MAT[p.mat], N);
+    mesh.castShadow = !NO_SHADOW.has(p.mat); mesh.receiveShadow = !NO_SHADOW.has(p.mat);
+    mesh.userData.people = PEOPLE_MATS.has(p.mat);
+    mesh.visible = !mesh.userData.people || people;
+    const base = new Float32Array(N * 3), from = new Float32Array(N * 3), quat = new Float32Array(N * 4), scl = new Float32Array(N * 3), delay = new Float32Array(N), mode = new Uint8Array(N);
+    const old = sameKind ? prev.get(key) : null, oldN = old ? old.length / 3 : 0;
+    p.list.forEach((it, i) => {
+      base.set([it.x, it.y, it.z], i * 3); scl.set([it.sx, it.sy, it.sz], i * 3);
+      _e.set(it.rx, it.ry, 0); _q.setFromEuler(_e); quat.set([_q.x, _q.y, _q.z, _q.w], i * 4);
+      if (i < oldN) { from.set([old[i * 3], old[i * 3 + 1], old[i * 3 + 2]], i * 3); mode[i] = 2; delay[i] = 0; }
+      else { mode[i] = span ? 1 : 0; delay[i] = sameKind ? 0.05 + Math.min(0.35, (i - oldN) * 0.004) : (maxD ? it.d / maxD : 0) * span; }
+      if (it.color) mesh.setColorAt(i, _c.set(it.color));
+    });
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    nextPrev.set(key, base);
+    mesh.userData.a = { base, from, quat, scl, delay, mode, t0: now, N };
+    writeInstances(mesh, now, true);
+    mesh.frustumCulled = false;
+    g.add(mesh); parts.push(mesh);
+  }
+  for (const e of B.extras) { e.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } }); g.add(e); }
+  if (layout.group) { scene.remove(layout.group); layout.group.traverse((o) => { if (o.isInstancedMesh) o.dispose(); else if (o.geometry && !Object.values(GEO).includes(o.geometry)) { o.geometry.dispose(); if (o.material && o.material.map && o.material.map !== boardTex) { o.material.map.dispose(); o.material.dispose(); } } }); }
+  layout.group = g; layout.parts = parts; layout.prev = nextPrev; layout.anim = true;
+  scene.add(g);
+  return info;
+}
+function writeInstances(mesh, now, force) {
+  const a = mesh.userData.a; let busy = false;
+  for (let i = 0; i < a.N; i++) {
+    let t = 1, k = 1;
+    const m = a.mode[i];
+    if (m) { const dur = m === 1 ? 0.6 : 0.45; t = clamp((now - a.t0 - a.delay[i]) / dur, 0, 1); k = easeOut(t); if (t < 1) busy = true; }
+    const bx = a.base[i * 3], by = a.base[i * 3 + 1], bz = a.base[i * 3 + 2];
+    if (m === 2) _p.set(lerp(a.from[i * 3], bx, k), lerp(a.from[i * 3 + 1], by, k), lerp(a.from[i * 3 + 2], bz, k));
+    else if (m === 1) _p.set(bx, by + (1 - k) * 0.9, bz);
+    else _p.set(bx, by, bz);
+    const sk = m === 1 ? (t <= 0 ? 0.0001 : 0.35 + 0.65 * k) : 1;
+    _s.set(a.scl[i * 3] * sk, a.scl[i * 3 + 1] * sk, a.scl[i * 3 + 2] * sk);
+    _q.set(a.quat[i * 4], a.quat[i * 4 + 1], a.quat[i * 4 + 2], a.quat[i * 4 + 3]);
+    _m.compose(_p, _q, _s); mesh.setMatrixAt(i, _m);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  if (!busy) a.done = true;
+  return busy;
+}
+
+/* ---------- state, UI ---------- */
+const S = { use: 'talk', n: 80, light: 'day', people: true, room: null, info: null, mode: 'overview' };
+(function readURL() {
+  const q = new URLSearchParams(location.search);
+  if (USES[q.get('use')]) S.use = q.get('use');
+  S.n = USES[S.use].def;
+  const n = parseInt(q.get('n'), 10); if (n > 0) S.n = clamp(n, USES[S.use].min, USES[S.use].max);
+  if (q.get('light') === 'evening') S.light = 'evening';
+  if (q.get('people') === '0') S.people = false;
+})();
+const num = $('#n-num'), slider = $('#n-slider');
+function syncInputs() {
+  const U = USES[S.use];
+  num.min = U.min; num.max = U.max; num.value = S.n;
+  slider.value = Math.round(toSlider(S.use, S.n)); slider.style.setProperty('--p', (slider.value / 10) + '%');
+  $('#n-range').textContent = fmt(U.min) + ' to ' + fmt(U.max);
+  $('#n-unit').textContent = S.n === 1 ? ({ people: 'person', desks: 'desk', guests: 'guest', hackers: 'hacker' })[U.unit] : U.unit;
+  const r = $('#u-' + S.use); if (r) r.checked = true;
+  document.querySelectorAll('[data-light]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.light === S.light)));
+  document.querySelectorAll('[data-people]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.people === '1') === S.people)));
+}
+function quoteHref() {
+  const U = USES[S.use], room = S.room, setup = S.info ? S.info.summary : '';
+  const p = new URLSearchParams();
+  if (S.use === 'office') { p.set('book', 'office'); p.set('team', S.n); }
+  else if (S.use === 'desks') { p.set('book', S.n <= 3 ? 'dedicated' : 'floor'); p.set('team', S.n); }
+  else { p.set('book', 'event'); p.set('room', room.room); p.set('guests', S.n); p.set('type', U.type); }
+  p.set('setup', (S.use === 'meet' ? 'Meeting. ' : '') + setup);
+  return 'index.html?' + p.toString() + '#contact';
+}
+function updatePanel() {
+  const r = S.room;
+  $('#r-name').textContent = r.name; $('#r-meta').textContent = r.meta + ' · about ' + fmt(r.sqft) + ' sq ft';
+  const img = $('#r-img'), src = 'assets/spaces/' + r.photo; if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  $('#result').setAttribute('href', r.href);
+  $('#setup').textContent = S.info.summary;
+  $('#quote').setAttribute('href', quoteHref());
+  $('#t-name').textContent = r.name; $('#t-size').textContent = 'about ' + fmt(r.sqft) + ' sq ft';
+  const q = new URLSearchParams({ use: S.use, n: S.n }); if (S.light === 'evening') q.set('light', 'evening'); if (!S.people) q.set('people', '0');
+  try { history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (e) { /* file previews */ }
+}
+
+let pending = false, lastKind = '';
+function rebuild(force) {
+  if (pending && !force) return;
+  pending = true;
+  requestAnimationFrame(() => {
+    pending = false;
+    const room = pickRoom(S.use, S.n);
+    const roomChanged = !S.room || room.key !== S.room.key || Math.abs(room.w - S.room.w) > 0.01 || Math.abs(room.d - S.room.d) > 0.01;
+    const newRoom = !S.room || room.key !== S.room.key;
+    const kind = S.use + '|' + room.key + '|' + room.w.toFixed(2);
+    if (roomChanged) { buildShell(room); if (newRoom) raiseWalls(); }
+    else room.obstacles = S.room.obstacles;
+    S.room = room;
+    S.info = buildLayout(room, S.use, S.n, S.people, kind === lastKind);
+    lastKind = kind;
+    applyLight(true);
+    updatePanel();
+    if (roomChanged) { if (S.mode === 'walk') enterWalk(true); else frameOverview(newRoom ? 1.2 : 0.5); }
+  });
+}
+function raiseWalls() { for (const w of shell.walls) { w.s = 0.02; w.obj.scale.y = 0.02; } }
+
+document.querySelectorAll('input[name="use"]').forEach((r) => r.addEventListener('change', () => {
+  S.use = r.value; S.n = USES[S.use].def; syncInputs(); rebuild();
+}));
+slider.addEventListener('input', () => { S.n = clamp(fromSlider(S.use, +slider.value), USES[S.use].min, USES[S.use].max); num.value = S.n; slider.style.setProperty('--p', (slider.value / 10) + '%'); syncInputs(); rebuild(); });
+num.addEventListener('change', () => { const v = parseInt(num.value, 10); S.n = clamp(isNaN(v) ? USES[S.use].def : v, USES[S.use].min, USES[S.use].max); syncInputs(); rebuild(); });
+num.addEventListener('input', () => { const v = parseInt(num.value, 10); if (v >= USES[S.use].min && v <= USES[S.use].max) { S.n = v; slider.value = Math.round(toSlider(S.use, v)); slider.style.setProperty('--p', (slider.value / 10) + '%'); rebuild(); } });
+document.querySelectorAll('[data-light]').forEach((b) => b.addEventListener('click', () => { S.light = b.dataset.light; syncInputs(); applyLight(false); updatePanel(); }));
+document.querySelectorAll('[data-people]').forEach((b) => b.addEventListener('click', () => { S.people = b.dataset.people === '1'; syncInputs(); layout.parts.forEach((m) => { if (m.userData.people) m.visible = S.people; }); updatePanel(); }));
+
+/* ---------- light: day and evening ---------- */
+let dusk = S.light === 'evening' ? 1 : 0, duskTarget = dusk;
+const envMats = Object.values(MAT).concat(Object.values(FLOORS)).filter((m) => m.isMeshStandardMaterial);
+envMats.forEach((m) => { m.userData.env = m.envMapIntensity; });
+function applyLight(instant) {
+  duskTarget = S.light === 'evening' ? 1 : 0;
+  stage.classList.toggle('evening', S.light === 'evening');
+  if (instant) dusk = duskTarget;
+  setWarmLights();
+  paintLight();
+}
+function setWarmLights() {
+  const r = S.room; if (!r) return;
+  const nx = r.w > 20 ? 3 : r.w > 8 ? 3 : 1, nz = r.d > 8 ? 2 : 1;
+  let i = 0;
+  for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
+    const l = warm[i++];
+    l.position.set(((a + 0.5) / nx - 0.5) * r.w, r.h - 0.7, ((b + 0.5) / nz - 0.5) * r.d);
+    const cell = Math.max(r.w / nx, r.d / nz);
+    l.userData.full = 0.35 * (cell * cell + r.h * r.h);
+  }
+  for (; i < warm.length; i++) warm[i].userData.full = 0;
+}
+function paintLight() {
+  const k = dusk;
+  hemi.intensity = lerp(0.55, 0.1, k); hemi.color.setRGB(lerp(1, 0.55, k), lerp(1, 0.62, k), lerp(1, 0.85, k));
+  sun.intensity = lerp(2.6, 0.0, k);
+  renderer.toneMappingExposure = lerp(1.0, 1.05, k);
+  envMats.forEach((m) => { m.envMapIntensity = m.userData.env * lerp(1, 0.22, k); });
+  MAT.sky.map = k > 0.5 ? SKY.evening : SKY.day; MAT.sky.needsUpdate = true;
+  MAT.spot.color.setRGB(lerp(0.9, 1.6, k), lerp(0.89, 1.35, k), lerp(0.86, 0.95, k));
+  MAT.bulb.color.setRGB(lerp(1, 2.2, k), lerp(0.89, 1.75, k), lerp(0.66, 1.0, k));
+  MAT.flame.color.setRGB(lerp(1, 2.4, k), lerp(0.77, 1.6, k), lerp(0.42, 0.6, k));
+  for (const l of warm) { const f = l.userData.full || 0; l.intensity = f * k; l.visible = f > 0 && k > 0.01; }
+}
+
+/* ---------- camera: overview and walking ---------- */
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false; controls.rotateSpeed = 0.7;
+controls.minPolarAngle = 0.2; controls.maxPolarAngle = 1.36; controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
+controls.addEventListener('start', () => { controls.autoRotate = false; hideHint(); });
+let tween = null, viewShift = 0, viewShiftTarget = 0;
+const walk = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, glide: null, keys: {} };
+const EYE = 1.6;
+function panelShift() { return (!small() && S.mode === 'overview') ? Math.min(420, view.clientWidth * 0.32) : 0; }
+function overviewPose(room, az, pol) {
+  const vfov = THREE.MathUtils.degToRad(38), aspect = Math.max(0.4, (view.clientWidth - panelShift() * 2 * 0.55) / view.clientHeight);
+  const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect), f = Math.min(vfov, hfov);
+  const rad = 0.5 * Math.hypot(room.w, room.d) + 0.6;
+  const dist = rad / Math.sin(f / 2) * 0.86 + 1;
+  const target = new THREE.Vector3(0, 0.4, 0);
+  const pos = new THREE.Vector3(Math.sin(pol) * Math.sin(az), Math.cos(pol), Math.sin(pol) * Math.cos(az)).multiplyScalar(dist).add(target);
+  return { pos, target, fov: 38, dist };
+}
+function frameOverview(dur = 1.2, fromHigh = false) {
+  const room = S.room;
+  const off = camera.position.clone().sub(controls.target);
+  let az = Math.atan2(off.x, off.z), pol = Math.acos(clamp(off.y / (off.length() || 1), -1, 1));
+  if (S.mode !== 'overview' || !isFinite(az) || fromHigh) { az = 0.72; pol = 0.98; }
+  pol = clamp(pol, 0.6, 1.2);
+  const P = overviewPose(room, az, pol);
+  controls.minDistance = Math.max(2.5, P.dist * 0.18); controls.maxDistance = P.dist * 2.2;
+  startTween(P.pos, P.target, 38, reduce ? 0.01 : dur, () => { controls.target.copy(P.target); controls.enabled = true; controls.update(); });
+}
+function startTween(pos, target, fov, dur, done) {
+  const lookFrom = new THREE.Vector3(); camera.getWorldDirection(lookFrom);
+  const dist0 = S.mode === 'walk' ? 2 : camera.position.distanceTo(controls.target);
+  tween = { p0: camera.position.clone(), t0: camera.position.clone().add(lookFrom.multiplyScalar(dist0 || 2)), f0: camera.fov, p1: pos.clone(), t1: target.clone(), f1: fov, start: performance.now() / 1000, dur, done };
+  controls.enabled = false;
+}
+function stepTween(now) {
+  if (!tween) return false;
+  const t = clamp((now - tween.start) / tween.dur, 0, 1), k = easeInOut(t);
+  camera.position.lerpVectors(tween.p0, tween.p1, k);
+  // arc up a little on long moves so it feels like a swoop
+  camera.position.y += Math.sin(Math.PI * k) * Math.min(3, tween.p0.distanceTo(tween.p1) * 0.12);
+  const tg = new THREE.Vector3().lerpVectors(tween.t0, tween.t1, k);
+  camera.fov = lerp(tween.f0, tween.f1, k); camera.updateProjectionMatrix();
+  camera.lookAt(tg);
+  if (t >= 1) { const d = tween.done; tween = null; d && d(); }
+  return true;
+}
+function enterWalk(reentry) {
+  const room = S.room, e = S.info.entry;
+  const pos = new THREE.Vector3(clamp(e.pos[0], -room.w / 2 + 0.5, room.w / 2 - 0.5), EYE, clamp(e.pos[1], -room.d / 2 + 0.5, room.d / 2 - 0.5));
+  const look = new THREE.Vector3(e.look[0], e.look[1], e.look[2]);
+  S.mode = 'walk'; stage.classList.add('walking'); $('#enter').textContent = 'Back to overview';
+  controls.autoRotate = false;
+  if (small()) view.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  setTimeout(resize, 30);
+  startTween(pos, look, 64, reduce ? 0.01 : (reentry ? 1.0 : 1.8), () => {
+    walk.pos.copy(pos); const v = look.clone().sub(pos);
+    walk.yaw = Math.atan2(-v.x, -v.z); walk.pitch = Math.asin(clamp(v.y / v.length(), -1, 1)) * 0.6;
+  });
+  showHint();
+}
+function exitWalk() {
+  S.mode = 'overview'; stage.classList.remove('walking'); $('#enter').textContent = 'Step inside';
+  walk.glide = null;
+  setTimeout(resize, 30);
+  frameOverview(1.5, true);
+  showHint();
+}
+$('#enter').addEventListener('click', () => (S.mode === 'walk' ? exitWalk() : enterWalk()));
+$('#exit').addEventListener('click', exitWalk);
+
+/* pointer: drag to look, tap the floor to walk there */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const ring = new THREE.Group();
+{ const r1 = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 48), new THREE.MeshBasicMaterial({ color: 0x32B36F, transparent: true, opacity: 0.9, depthWrite: false })); const r2 = new THREE.Mesh(new THREE.CircleGeometry(0.06, 24), r1.material); ring.add(r1, r2); ring.rotation.x = -Math.PI / 2; ring.visible = false; ring.renderOrder = 5; scene.add(ring); }
+function floorHit(cx, cy) {
+  const rect = canvas.getBoundingClientRect();
+  ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const o = ray.ray.origin, d = ray.ray.direction; if (d.y >= -0.01) return null;
+  const t = -o.y / d.y; const p = o.clone().add(d.clone().multiplyScalar(t));
+  const r = S.room; if (Math.abs(p.x) > r.w / 2 || Math.abs(p.z) > r.d / 2) return null;
+  return p;
+}
+function glideTo(p) {
+  const r = S.room, m = 0.45;
+  const to = new THREE.Vector3(clamp(p.x, -r.w / 2 + m, r.w / 2 - m), EYE, clamp(p.z, -r.d / 2 + m, r.d / 2 - m));
+  walk.glide = { from: walk.pos.clone(), to, start: performance.now() / 1000, dur: reduce ? 0.01 : clamp(walk.pos.distanceTo(to) / 3.2, 0.5, 3.5) };
+  ring.position.set(to.x, 0.02, to.z); ring.visible = true; ring.userData.pulse = performance.now();
+}
+let down = null;
+canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, id: e.pointerId }; if (S.mode === 'walk') { canvas.setPointerCapture(e.pointerId); hideHint(); } });
+canvas.addEventListener('pointermove', (e) => {
+  if (down && down.id === e.pointerId) {
+    const dx = e.clientX - down.x, dy = e.clientY - down.y; down.moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
+    if (S.mode === 'walk' && !tween) { walk.yaw += (e.movementX || 0) * 0.0045; walk.pitch = clamp(walk.pitch + (e.movementY || 0) * 0.0035, -1.1, 1.1); }
+    if (Math.hypot(dx, dy) > 6) down.drag = true;
+  } else if (S.mode === 'walk' && e.pointerType === 'mouse' && !walk.glide && !tween) {
+    const p = floorHit(e.clientX, e.clientY);
+    if (p) { ring.position.set(p.x, 0.02, p.z); ring.visible = true; } else ring.visible = false;
+  }
+});
+canvas.addEventListener('pointerup', (e) => {
+  if (!down) return;
+  const quick = !down.drag && performance.now() - down.t < 450;
+  if (S.mode === 'walk' && quick && !tween) { const p = floorHit(e.clientX, e.clientY); if (p) glideTo(p); }
+  down = null;
+});
+canvas.addEventListener('dblclick', (e) => {
+  if (S.mode !== 'overview' || tween) return;
+  const p = floorHit(e.clientX, e.clientY); if (!p) return;
+  S.info = Object.assign({}, S.info, { entry: { pos: [p.x, p.z], look: [p.x - Math.sign(p.x || 1) * 3, 1.4, p.z - 2] } });
+  enterWalk();
+});
+canvas.addEventListener('wheel', (e) => { if (S.mode !== 'walk') return; e.preventDefault(); const f = new THREE.Vector3(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw)); glideTo(walk.pos.clone().add(f.multiplyScalar(-Math.sign(e.deltaY) * 1.2))); }, { passive: false });
+window.addEventListener('keydown', (e) => { if (S.mode !== 'walk' || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; walk.keys[e.key.toLowerCase()] = true; if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); if (e.key === 'Escape') exitWalk(); hideHint(); });
+window.addEventListener('keyup', (e) => { walk.keys[e.key.toLowerCase()] = false; });
+
+function stepWalk(dt, now) {
+  const r = S.room, K = walk.keys;
+  const fwd = (K.w || K.arrowup ? 1 : 0) - (K.s || K.arrowdown ? 1 : 0), side = (K.d ? 1 : 0) - (K.a ? 1 : 0);
+  const turn = (K.arrowleft ? 1 : 0) - (K.arrowright ? 1 : 0);
+  walk.yaw += turn * dt * 1.6;
+  if (fwd || side) {
+    walk.glide = null;
+    const sp = (K.shift ? 4.5 : 2.4) * dt;
+    walk.pos.x += (-Math.sin(walk.yaw) * fwd + Math.cos(walk.yaw) * side) * sp;
+    walk.pos.z += (-Math.cos(walk.yaw) * fwd - Math.sin(walk.yaw) * side) * sp;
+  }
+  if (walk.glide) {
+    const g = walk.glide, t = clamp((now - g.start) / g.dur, 0, 1), k = easeInOut(t);
+    walk.pos.lerpVectors(g.from, g.to, k);
+    walk.pos.y = EYE + Math.sin(t * Math.PI * Math.max(1, Math.round(g.from.distanceTo(g.to) / 0.8))) * 0.012; // a soft step
+    if (t >= 1) { walk.glide = null; walk.pos.y = EYE; }
+  }
+  walk.pos.x = clamp(walk.pos.x, -r.w / 2 + 0.4, r.w / 2 - 0.4); walk.pos.z = clamp(walk.pos.z, -r.d / 2 + 0.4, r.d / 2 - 0.4);
+  camera.position.copy(walk.pos);
+  const dir = new THREE.Vector3(-Math.sin(walk.yaw) * Math.cos(walk.pitch), Math.sin(walk.pitch), -Math.cos(walk.yaw) * Math.cos(walk.pitch));
+  camera.lookAt(walk.pos.clone().add(dir));
+}
+
+/* hints */
+const hint = $('#hint'); let hintTimer = 0;
+function showHint() {
+  hint.textContent = S.mode === 'walk'
+    ? (coarse ? 'Drag to look · tap the floor to walk' : 'Drag to look · click the floor to walk · WASD')
+    : (coarse ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom · double-click the floor to step in');
+  hint.classList.remove('hide'); clearTimeout(hintTimer); hintTimer = setTimeout(hideHint, 5200);
+}
+function hideHint() { hint.classList.add('hide'); }
+
+/* ---------- size and loop ---------- */
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  viewShiftTarget = panelShift();
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view);
+window.addEventListener('resize', resize);
+
+let visible = true;
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.01 }).observe(view);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) last = performance.now() / 1000; });
+
+let last = performance.now() / 1000, first = true, lastTick = 0;
+const _v = new THREE.Vector3();
+function frame() {
+  requestAnimationFrame(frame);
+  const now = performance.now() / 1000, dt = Math.min(0.05, now - last); last = now;
+  if (!visible || document.hidden || !S.room) return;
+  // light crossfade
+  if (Math.abs(dusk - duskTarget) > 0.001) { dusk += Math.sign(duskTarget - dusk) * Math.min(Math.abs(duskTarget - dusk), dt * 1.4); paintLight(); }
+  // shift the picture right of the panel
+  viewShiftTarget = panelShift();
+  if (Math.abs(viewShift - viewShiftTarget) > 0.5) viewShift += (viewShiftTarget - viewShift) * Math.min(1, dt * 5); else viewShift = viewShiftTarget;
+  const w = view.clientWidth, h = view.clientHeight;
+  if (viewShift > 0.5) camera.setViewOffset(w, h, -viewShift, 0, w, h); else camera.clearViewOffset();
+  // camera
+  if (!stepTween(now)) { if (S.mode === 'walk') stepWalk(dt, now); else controls.update(); }
+  // walls step down when they are between you and the room
+  for (const wl of shell.walls) {
+    _v.copy(camera.position).sub(wl.p); const outside = _v.dot(wl.n) > 0.3;
+    const tgt = outside ? 0.07 : 1; wl.s += (tgt - wl.s) * Math.min(1, dt * (wl.s < 0.1 && tgt === 1 ? 2.6 : 6));
+    wl.obj.scale.y = Math.max(0.02, wl.s); wl.obj.userData.fills.visible = wl.s > 0.55;
+  }
+  const r = S.room, inside = Math.abs(camera.position.x) < r.w / 2 && Math.abs(camera.position.z) < r.d / 2 && camera.position.y < r.h - 0.05;
+  if (shell.ceiling) shell.ceiling.visible = inside;
+  // furniture landing
+  if (layout.anim) { let busy = false; for (const m of layout.parts) if (writeInstances(m, now)) busy = true; layout.anim = busy; }
+  // ring pulse
+  if (ring.visible && S.mode !== 'walk') ring.visible = false;
+  if (ring.visible) { const s = 1 + 0.12 * Math.sin(now * 5); ring.scale.setScalar(s); if (!walk.glide && coarse) ring.visible = false; }
+  // the hackathon clock ticks
+  if (screenMesh && screenMesh.live && now - lastTick > 1) { lastTick = now; redrawScreen(); }
+  renderer.render(scene, camera);
+  if (first) { first = false; window.__walkReady = true; $('#loading').classList.add('gone'); }
+}
+
+/* ---------- go ---------- */
+function fail() {
+  const l = document.getElementById('loading'); l.classList.add('fail');
+  l.innerHTML = '<span class="mono">3D isn’t available in this browser. <a href="spaces.html">See the photos</a>.</span>';
+}
+syncInputs();
+resize();
+const intro = () => {
+  rebuild(true);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const P = overviewPose(S.room, 1.35, 0.55);
+    camera.position.copy(P.pos.clone().multiplyScalar(1.35)); camera.lookAt(P.target); controls.target.copy(P.target);
+    frameOverview(reduce ? 0.01 : 2.4, true);
+    showHint();
+  }));
+};
+intro();
+frame();
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('500 92px Geist'), document.fonts.load('500 196px "Geist Mono"')]).then(redrawScreen).catch(() => {});
+</script>
+</body>
+</html>
