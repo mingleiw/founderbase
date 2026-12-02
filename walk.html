@@ -90,11 +90,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 /* the photo box, right of the panel */
 .view { position: absolute; top: 24px; bottom: 24px; left: var(--pr); right: max(24px, calc((100vw - 1080px) / 2 + 24px - 160px));
-  border-radius: 18px; overflow: hidden; background: #0F1012; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6); touch-action: none; cursor: grab; outline: none; }
+  border-radius: 18px; overflow: hidden; overflow: clip; background: #0F1012; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6); touch-action: none; cursor: grab; outline: none; }
 .view.dragging { cursor: grabbing; }
-.layers, .layer { position: absolute; inset: 0; }
+.layers, .layer { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
 .layer { transition: opacity 560ms var(--ease); }
-.layer .fill { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(28px) brightness(0.7); pointer-events: none; }
+.layer .fill { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: blur(28px) brightness(0.7); transform: scale(1.12); pointer-events: none; }
 .view .shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; user-select: none; -webkit-user-drag: none; max-width: none; pointer-events: none; }
 .view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.5) 100%); z-index: 1; }
 #scan { position: absolute; inset: 0; width: 100%; height: 100%; display: none; z-index: 2; touch-action: none; }
@@ -319,7 +319,7 @@ const DEMO_SCAN = 'https://sparkjs.dev/assets/splats/butterfly.spz';
 /* ---------- the photos. x, y are spots in the photo from 0 to 1. ---------- */
 const W = 'assets/walk/', P = 'assets/spaces/';
 const PHOTOS = {
-  'entrance':        { src: W + 'entrance.jpg', w: 1800, h: 1350, cap: 'The way in', focus: [0.55, 0.55],
+  'entrance':        { src: W + 'entrance.jpg', w: 1800, h: 1350, cap: 'Glass doors off the lobby', focus: [0.55, 0.55],
     alt: 'Glass doors from the lobby into the floor', spots: [{ x: 0.66, y: 0.57, to: 'hallway', label: 'Through the glass doors' }] },
   'hallway':         { src: W + 'hallway.jpg', w: 1350, h: 1800, cap: 'The main hall', focus: [0.5, 0.45],
     alt: 'A long carpeted hall with marble along the walls and doors on both sides', spots: [
@@ -424,7 +424,7 @@ function updatePanel(jump) {
   $('#fit-name').textContent = S.info.name;
   $('#setup').textContent = S.info.summary;
   $('#quote').setAttribute('href', quoteHref());
-  try { history.replaceState(null, '', location.pathname + '?' + new URLSearchParams({ use: S.use, n: S.n }).toString() + location.hash); } catch (e) { /* file previews */ }
+  if (jump) try { history.replaceState(null, '', location.pathname + '?' + new URLSearchParams({ use: S.use, n: S.n }).toString() + location.hash); } catch (e) { /* file previews */ }
   if (jump && S.info.key !== before) goRoom(S.info.key, S.info.lead);
 }
 document.querySelectorAll('input[name="use"]').forEach((r) => r.addEventListener('change', () => { S.use = r.value; S.n = USES[S.use].def; syncInputs(); updatePanel(true); }));
