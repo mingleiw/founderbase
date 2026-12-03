@@ -818,6 +818,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         var team = parseInt(q.get('team'), 10);
         if (team > 0) $f('f-team').value = team;
       }
+      /* the one listed office on the Spaces page */
+      if (q.get('listing') === 'office-500' && !$f('f-note').value) $f('f-note').value = 'The 500 sq ft office for 4 to 6, $2,200 a month with utilities and internet.';
       /* the 3D walk-through sends the setup it drew */
       var setup = q.get('setup');
       if (setup && !$f('f-note').value) $f('f-note').value = 'From the walk-through: ' + setup.slice(0, 240);
